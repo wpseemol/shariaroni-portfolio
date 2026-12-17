@@ -47,7 +47,7 @@ export function Services() {
   const activeIndex = hoverIndex ?? openIndex
 
   return (
-    <section className="services" id="services" ref={rootRef}>
+    <section className="services" id="services" data-header-theme="dark" ref={rootRef}>
       <div className="services__grid">
         {services.map((item) => (
           <article className="services__card" key={item.title} data-reveal>

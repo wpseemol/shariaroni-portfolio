@@ -104,7 +104,7 @@ export function About() {
   }, [])
 
   return (
-    <section className="about" id="about" ref={rootRef}>
+    <section className="about" id="about" data-header-theme="dark" ref={rootRef}>
       <img className="about__katana" src={KATANA_SRC} alt="" aria-hidden />
 
       <div className="about__inner">

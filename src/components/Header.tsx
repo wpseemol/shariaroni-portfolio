@@ -77,28 +77,45 @@ export function Header() {
   }, [])
 
   useEffect(() => {
-    const darkSections = ['about', 'services']
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el))
-    if (!darkSections.length) return
+    const probeY = 51
 
-    const update = () => {
-      // Midpoint of the fixed header bar (top: 32px, height: 38px)
-      const probeY = 51
-      setOnDark(
-        darkSections.some((section) => {
-          const rect = section.getBoundingClientRect()
-          return rect.top <= probeY && rect.bottom >= probeY
-        }),
-      )
+    const readDark = () => {
+      const darkSections = document.querySelectorAll<HTMLElement>('[data-header-theme="dark"]')
+      let dark = false
+      darkSections.forEach((section) => {
+        const rect = section.getBoundingClientRect()
+        if (rect.top <= probeY && rect.bottom >= probeY) dark = true
+      })
+      setOnDark(dark)
     }
 
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    readDark()
+
+    let ticking = false
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        readDark()
+        ticking = false
+      })
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true })
+
+    const observer = new IntersectionObserver(onScroll, {
+      root: null,
+      threshold: [0, 0.05, 0.2, 0.5, 1],
+    })
+    document.querySelectorAll('[data-header-theme="dark"]').forEach((node) => observer.observe(node))
+
     return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      document.removeEventListener('scroll', onScroll, true)
+      observer.disconnect()
     }
   }, [])
 
