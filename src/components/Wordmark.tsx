@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { site } from '../data/site'
+import { HERO_CYCLE_EVENT } from '../data/heroCycle'
 import { WORDMARK_LETTERS, WORDMARK_VB, type WordmarkPath } from '../data/wordmarkLetters'
 
 function renderPaths(paths: WordmarkPath[]) {
@@ -17,10 +18,8 @@ function renderPaths(paths: WordmarkPath[]) {
 
 /**
  * Sakishiro-style wordmark:
- * - SVG is pointer-events: none
- * - Global pointermove maps X across the hero to letter columns
- * - Hovering anywhere in the hero (including the top) morphs the letter under that column
- * - Custom hover cursor while a letter is active
+ * - Desktop: pointer columns morph letters
+ * - Touch / coarse: one letter morphs in sync with HeroSideIcons (no rapid infinite cycle)
  */
 export function Wordmark() {
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -46,15 +45,15 @@ export function Wordmark() {
       if (prev !== null) {
         const solid = solidRefs.current[prev]
         const morph = morphRefs.current[prev]
-        if (solid) gsap.to(solid, { opacity: 1, duration: 0.26, ease: 'power2.out', overwrite: true })
-        if (morph) gsap.to(morph, { opacity: 0, duration: 0.26, ease: 'power2.out', overwrite: true })
+        if (solid) gsap.to(solid, { opacity: 1, duration: 0.35, ease: 'power2.out', overwrite: true })
+        if (morph) gsap.to(morph, { opacity: 0, duration: 0.35, ease: 'power2.out', overwrite: true })
       }
 
       if (next !== null) {
         const solid = solidRefs.current[next]
         const morph = morphRefs.current[next]
-        if (solid) gsap.to(solid, { opacity: 0, duration: 0.24, ease: 'power2.out', overwrite: true })
-        if (morph) gsap.to(morph, { opacity: 1, duration: 0.24, ease: 'power2.out', overwrite: true })
+        if (solid) gsap.to(solid, { opacity: 0, duration: 0.35, ease: 'power2.out', overwrite: true })
+        if (morph) gsap.to(morph, { opacity: 1, duration: 0.35, ease: 'power2.out', overwrite: true })
         document.documentElement.classList.add('is-wordmark-hover')
       } else {
         document.documentElement.classList.remove('is-wordmark-hover')
@@ -66,7 +65,6 @@ export function Wordmark() {
       const about = document.getElementById('about')
       if (!wrap) return
 
-      // Pause while intro is animating
       if (wrap.closest('[data-intro-animating="true"]')) {
         setActive(null)
         return
@@ -86,7 +84,6 @@ export function Wordmark() {
         return
       }
 
-      // Map hero-relative X into wordmark viewBox columns (sakishiro behavior)
       const viewX = ((clientX - markBox.left) / markBox.width) * WORDMARK_VB.w
       if (viewX < 0 || viewX > WORDMARK_VB.w) {
         setActive(null)
@@ -99,25 +96,33 @@ export function Wordmark() {
       setActive(index >= 0 ? index : null)
     }
 
-    // Touch / no-hover: gentle auto-cycle like sakishiro
+    // Touch / no-hover: morph one letter per hero-cycle tick (same timing as side icons)
     if (coarse) {
-      const pick = (except: number | null) => {
+      const onCycle = (e: Event) => {
+        if (wrap.closest('[data-intro-animating="true"]')) return
+        const detail = (e as CustomEvent<{ index: number }>).detail
         const n = WORDMARK_LETTERS.length
-        if (n <= 2) return 0
-        const opts: number[] = []
-        for (let i = 0; i < n; i++) {
-          if (i !== except && i !== ((except ?? -2) + 1) % n) opts.push(i)
-        }
-        return opts[Math.floor(Math.random() * opts.length)] ?? 0
+        // Map icon index → letter index so they advance together
+        const letterIndex =
+          typeof detail?.index === 'number'
+            ? detail.index % n
+            : ((activeRef.current ?? -1) + 1) % n
+        setActive(letterIndex)
       }
-      const start = window.setTimeout(() => setActive(pick(null)), 400)
-      const interval = window.setInterval(() => setActive(pick(activeRef.current)), 1200)
+
+      // First morph after intro settles
+      const start = window.setTimeout(() => {
+        if (!wrap.closest('[data-intro-animating="true"]')) setActive(2)
+      }, 900)
+
+      window.addEventListener(HERO_CYCLE_EVENT, onCycle)
       return () => {
         window.clearTimeout(start)
-        window.clearInterval(interval)
+        window.removeEventListener(HERO_CYCLE_EVENT, onCycle)
         setActive(null)
         gsap.killTweensOf(solidRefs.current)
         gsap.killTweensOf(morphRefs.current)
+        document.documentElement.classList.remove('is-wordmark-hover')
       }
     }
 
@@ -152,6 +157,7 @@ export function Wordmark() {
       setActive(null)
       gsap.killTweensOf(solidRefs.current)
       gsap.killTweensOf(morphRefs.current)
+      document.documentElement.classList.remove('is-wordmark-hover')
     }
   }, [])
 

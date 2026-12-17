@@ -68,11 +68,11 @@ export function Hero() {
             </h1>
             <p className="hero__subtitle">{site.subtitle}</p>
           </div>
+        </div>
 
-          <div className="hero__side">
-            <HeroSideIcons />
-            <p className="hero__jp">{site.japaneseName}</p>
-          </div>
+        <div className="hero__side">
+          <HeroSideIcons />
+          <p className="hero__jp">{site.japaneseName}</p>
         </div>
 
         <div className="hero__wordmark">

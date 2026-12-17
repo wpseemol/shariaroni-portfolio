@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import { HERO_CYCLE_EVENT, HERO_CYCLE_MS } from '../data/heroCycle'
 
 /** Dark ink SVGs only — right-side hero cycle (no color fills). */
 const SIDE_ICONS = [
@@ -10,7 +11,6 @@ const SIDE_ICONS = [
   '/shariaroni_images/imgi_70_e9dd9.svg',
 ] as const
 
-const INTERVAL_MS = 2800
 const FADE_MS = 0.55
 
 export function HeroSideIcons() {
@@ -29,7 +29,7 @@ export function HeroSideIcons() {
       gsap.set(el, { opacity: i === 0 ? 1 : 0, scale: i === 0 ? 1 : 0.92 })
     })
 
-    const id = window.setInterval(() => {
+    const goNext = () => {
       const prev = activeRef.current
       const next = (prev + 1) % SIDE_ICONS.length
       activeRef.current = next
@@ -51,8 +51,13 @@ export function HeroSideIcons() {
         { opacity: 0, scale: 1.06 },
         { opacity: 1, scale: 1, duration: FADE_MS, ease: 'power2.inOut' },
       )
-    }, INTERVAL_MS)
 
+      window.dispatchEvent(
+        new CustomEvent(HERO_CYCLE_EVENT, { detail: { index: next } }),
+      )
+    }
+
+    const id = window.setInterval(goNext, HERO_CYCLE_MS)
     return () => window.clearInterval(id)
   }, [])
 

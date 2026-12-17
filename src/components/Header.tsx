@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { site } from '../data/site'
 
 function LangIcon() {
@@ -45,57 +46,165 @@ function CvArrowIcon() {
   )
 }
 
-export function Header() {
+function CloseIcon() {
   return (
-    <header className="site-header">
-      <div className="site-header__inner">
-        <a className="site-header__logo cursor-hover" href="#hero" aria-label="Back to top">
-          <span className="site-header__logo-text">
-            SHARIAR<span className="site-header__logo-dot" aria-hidden />
-          </span>
-        </a>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  )
+}
 
-        <nav className="site-header__nav" aria-label="Primary">
-          {site.nav.map((item) => (
+export function Header() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('is-menu-open', menuOpen)
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    return () => {
+      document.documentElement.classList.remove('is-menu-open')
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const closeMenu = () => setMenuOpen(false)
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="site-header__inner">
+          <a className="site-header__logo cursor-hover" href="#hero" aria-label="Back to top">
+            <span className="site-header__logo-text">
+              SHARIAR<span className="site-header__logo-dot" aria-hidden />
+            </span>
+          </a>
+
+          <nav className="site-header__nav" aria-label="Primary">
+            {site.nav.map((item) => (
+              <a
+                key={item.id}
+                className="site-header__nav-item"
+                href={item.href ?? `#${item.id}`}
+                {...(item.href ? { target: '_blank', rel: 'noreferrer' } : {})}
+              >
+                <span className="site-header__nav-label">{item.label}</span>
+                <span className="site-header__nav-mark" aria-hidden />
+              </a>
+            ))}
             <a
-              key={item.id}
-              className="site-header__nav-item"
-              href={item.href ?? `#${item.id}`}
-              {...(item.href ? { target: '_blank', rel: 'noreferrer' } : {})}
+              className="site-header__nav-item site-header__nav-cv"
+              href={site.cvHref}
+              target="_blank"
+              rel="noreferrer"
             >
-              <span className="site-header__nav-label">{item.label}</span>
+              <span className="site-header__nav-label">CV</span>
+              <span className="site-header__nav-cv-icon">
+                <CvArrowIcon />
+              </span>
               <span className="site-header__nav-mark" aria-hidden />
             </a>
-          ))}
-          <a
-            className="site-header__nav-item site-header__nav-cv"
-            href={site.cvHref}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span className="site-header__nav-label">CV</span>
-            <span className="site-header__nav-cv-icon">
-              <CvArrowIcon />
-            </span>
-            <span className="site-header__nav-mark" aria-hidden />
-          </a>
-        </nav>
+          </nav>
 
-        <div className="site-header__actions">
-          <button type="button" className="icon-btn" aria-label="Language selector">
-            <LangIcon />
-          </button>
-          <button type="button" className="icon-btn" aria-label="Turn sound on">
-            <SoundOffIcon />
-          </button>
-          <a className="contact-btn" href={site.contactHref}>
-            <span className="contact-btn__label">{site.contactLabel}</span>
-            <span className="contact-btn__icon">
+          <div className="site-header__actions site-header__actions--desktop">
+            <button type="button" className="icon-btn" aria-label="Language selector">
+              <LangIcon />
+            </button>
+            <button type="button" className="icon-btn" aria-label="Turn sound on">
+              <SoundOffIcon />
+            </button>
+            <a className="contact-btn" href={site.contactHref}>
+              <span className="contact-btn__label">{site.contactLabel}</span>
+              <span className="contact-btn__icon">
+                <ArrowUpRightIcon />
+              </span>
+            </a>
+          </div>
+
+          <button
+            type="button"
+            className="menu-btn"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(true)}
+          >
+            <span className="menu-btn__label">Menu</span>
+            <span className="menu-btn__icon">
               <ArrowUpRightIcon />
             </span>
+          </button>
+        </div>
+      </header>
+
+      <div
+        className={`mobile-menu${menuOpen ? ' is-open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        hidden={!menuOpen}
+      >
+        <div className="mobile-menu__bar">
+          <a className="mobile-menu__logo" href="#hero" onClick={closeMenu}>
+            SHARIAR<span className="site-header__logo-dot" aria-hidden />
+          </a>
+          <button type="button" className="mobile-menu__close" onClick={closeMenu} aria-label="Close menu">
+            <span>Close</span>
+            <span className="mobile-menu__close-x">
+              <CloseIcon />
+            </span>
+          </button>
+        </div>
+
+        <div className="mobile-menu__body">
+          <button type="button" className="mobile-menu__tile">
+            <span className="mobile-menu__tile-icon">
+              <LangIcon />
+            </span>
+            <span className="mobile-menu__tile-label">English</span>
+          </button>
+
+          <button type="button" className="mobile-menu__tile">
+            <span className="mobile-menu__tile-icon">
+              <SoundOffIcon />
+            </span>
+            <span className="mobile-menu__tile-label">Sound</span>
+          </button>
+
+          <nav className="mobile-menu__nav" aria-label="Mobile">
+            {site.nav.map((item) => (
+              <a
+                key={item.id}
+                href={item.href ?? `#${item.id}`}
+                onClick={closeMenu}
+                {...(item.href ? { target: '_blank', rel: 'noreferrer' } : {})}
+              >
+                {item.label}
+              </a>
+            ))}
+            <a href={site.cvHref} target="_blank" rel="noreferrer" onClick={closeMenu}>
+              Download CV
+            </a>
+          </nav>
+
+          <a className="mobile-menu__tile mobile-menu__tile--contact" href={site.contactHref} onClick={closeMenu}>
+            <span className="mobile-menu__tile-icon">
+              <ArrowUpRightIcon />
+            </span>
+            <span className="mobile-menu__tile-label">{site.contactLabel}</span>
           </a>
         </div>
+
+        <div className="mobile-menu__art" aria-hidden>
+          <img src="/shariaroni_images/art-geijutsu.svg" alt="" />
+        </div>
       </div>
-    </header>
+    </>
   )
 }
