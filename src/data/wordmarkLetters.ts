@@ -6,6 +6,8 @@ export type WordmarkPath = {
   fill?: string | null
   stroke?: string | null
   strokeWidth?: string | null
+  strokeLinecap?: 'butt' | 'round' | 'square' | null
+  strokeLinejoin?: 'miter' | 'round' | 'bevel' | null
   fillRule?: 'nonzero' | 'evenodd' | null
 }
 
@@ -261,50 +263,15 @@ export const WORDMARK_LETTERS: WordmarkLetter[] = [
     ],
     "hover": [
       {
-        "d": "M0 265.707V5.856H40V76L100 265.707H140V5.856H100V196L40 5.856V265.707H0Z",
-        "fill": "#080807",
-        "stroke": null,
-        "strokeWidth": null
-      },
-      {
-        "d": "M220 10C250 10 276 60.5 276 136.78C276 213 250 265.707 220 265.707C190 265.707 164 213 164 136.78C164 60.5 190 10 220 10ZM220 48C207 48 196 86.5 196 136.78C196 187 207 227.707 220 227.707C233 227.707 244 187 244 136.78C244 86.5 233 48 220 48Z",
-        "fill": "#080807",
-        "stroke": null,
-        "strokeWidth": null,
-        "fillRule": "evenodd"
-      },
-      {
-        "d": "M300 5.856H344L386 265.707H342Z",
-        "fill": "#080807",
-        "stroke": null,
-        "strokeWidth": null
-      },
-      {
-        "d": "M386 5.856H430L386 265.707H342Z",
-        "fill": "#080807",
-        "stroke": null,
-        "strokeWidth": null
-      },
-      {
-        "d": "M430 5.856H474L516 265.707H472Z",
-        "fill": "#080807",
-        "stroke": null,
-        "strokeWidth": null
-      },
-      {
-        "d": "M516 5.856H560L516 265.707H472Z",
-        "fill": "#080807",
-        "stroke": null,
-        "strokeWidth": null
-      },
-      {
-        "d": "M580 46L562 64H544V24L564 4H580V46Z",
-        "fill": "#F13353",
-        "stroke": null,
-        "strokeWidth": null
+        "d": "M 40.90 253.68 C 7.22 253.68, 2.41 213.98, 21.65 177.89 C 38.50 145.41, 38.50 121.35, 19.25 85.25 C 0.00 46.76, 19.25 5.86, 62.56 5.86 C 98.65 5.86, 113.08 39.54, 129.93 78.04 C 144.36 109.32, 151.58 128.56, 161.20 140.59 C 169.62 150.22, 173.23 126.16, 170.83 94.88 C 166.02 53.98, 161.20 10.67, 202.11 10.67 C 240.60 10.67, 245.41 53.98, 223.76 92.47 C 206.92 121.35, 209.32 150.22, 228.57 191.12 C 247.82 229.62, 228.57 265.71, 185.26 265.71 C 149.17 265.71, 132.33 227.21, 113.08 186.31 C 98.65 155.03, 91.43 135.78, 81.80 123.75 C 72.18 111.72, 69.77 138.19, 72.18 174.28 C 74.59 215.18, 76.99 253.68, 40.90 253.68 Z",
+        "fill": "#E8E8E3",
+        "stroke": "#080807",
+        "strokeWidth": "2.2",
+        "strokeLinecap": "round",
+        "strokeLinejoin": "round"
       }
     ],
-    "hoverOffsetX": -266,
+    "hoverOffsetX": -18.87,
     "colMin": 1593.308000035238,
     "colMax": 1795.0433785909422
   },

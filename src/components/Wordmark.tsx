@@ -9,9 +9,11 @@ function renderPaths(paths: WordmarkPath[]) {
     <path
       key={i}
       d={p.d}
-      fill={p.fill ?? '#080807'}
+      fill={p.fill === 'none' ? 'none' : (p.fill ?? '#080807')}
       stroke={p.stroke ?? undefined}
       strokeWidth={p.strokeWidth ?? undefined}
+      strokeLinecap={p.strokeLinecap ?? undefined}
+      strokeLinejoin={p.strokeLinejoin ?? undefined}
       fillRule={p.fillRule ?? undefined}
     />
   ))
@@ -38,13 +40,6 @@ export function Wordmark() {
       typeof window !== 'undefined' &&
       window.matchMedia('(hover: none), (pointer: coarse)').matches
 
-    /**
-     * Wide morphs (N → NOW) clear neighboring solids so the word can sit
-     * in the vacated O–N–i span instead of stacking on top of them.
-     */
-    const companionsOf = (index: number | null): number[] =>
-      index === 8 ? [7, 9] : []
-
     const fadeLetter = (index: number, showSolid: boolean) => {
       const solid = solidRefs.current[index]
       const morph = morphRefs.current[index]
@@ -66,26 +61,15 @@ export function Wordmark() {
       }
     }
 
-    const hideCompanion = (index: number) => {
-      const solid = solidRefs.current[index]
-      const morph = morphRefs.current[index]
-      if (solid) gsap.to(solid, { opacity: 0, duration: 0.28, ease: 'power2.out', overwrite: true })
-      if (morph) gsap.to(morph, { opacity: 0, duration: 0.2, ease: 'power2.out', overwrite: true })
-    }
-
     const setActive = (next: number | null) => {
       const prev = activeRef.current
       if (prev === next) return
       activeRef.current = next
 
-      if (prev !== null) {
-        fadeLetter(prev, true)
-        for (const i of companionsOf(prev)) fadeLetter(i, true)
-      }
+      if (prev !== null) fadeLetter(prev, true)
 
       if (next !== null) {
         fadeLetter(next, false)
-        for (const i of companionsOf(next)) hideCompanion(i)
         document.documentElement.classList.add('is-wordmark-hover')
       } else {
         document.documentElement.classList.remove('is-wordmark-hover')

@@ -677,6 +677,7 @@ html.is-wordmark-hover * {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  isolation: isolate;
   transition:
     opacity 0.35s ease,
     visibility 0.35s ease;
@@ -709,7 +710,7 @@ html.is-wordmark-hover * {
 }
 
 .mobile-menu.is-open .mobile-menu__static {
-  opacity: 0.42;
+  opacity: 0.28;
   animation: tv-static-noise 0.12s steps(3) infinite;
 }
 
