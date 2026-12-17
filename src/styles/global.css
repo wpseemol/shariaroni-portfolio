@@ -356,8 +356,10 @@ html.is-wordmark-hover * {
     flex-shrink: 0;
 }
 
-/* Sakishiro-style logo glitch on hover */
+/* Sakishiro Lottie-style logo glitch: horizontal bands + RGB split */
 .logo-glitch {
+  --logo-glitch-blue: #1493ff;
+  --logo-glitch-red: #f13353;
   position: relative;
   display: inline-flex;
   align-items: flex-end;
@@ -372,157 +374,279 @@ html.is-wordmark-hover * {
 
 .logo-glitch__base {
   position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: flex-end;
+}
+
+.logo-glitch__fx {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 106%;
+  height: 112%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0;
   z-index: 2;
 }
 
-.logo-glitch__layer {
+.logo-glitch__slice {
   position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 1;
-  color: var(--ink);
-  opacity: 0;
-  pointer-events: none;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
   white-space: nowrap;
+  opacity: 0;
+}
+
+.logo-glitch__slice--blue {
+  color: var(--logo-glitch-blue);
+}
+
+.logo-glitch__slice--red {
+  color: var(--logo-glitch-red);
+}
+
+.logo-glitch__slice--ink {
+  color: var(--ink);
+}
+
+.logo-glitch__slice .site-header__logo-dot {
+  background: currentColor;
 }
 
 .logo-glitch--light {
   color: #e8e8e3;
 }
 
-.logo-glitch--light .logo-glitch__layer {
+.logo-glitch--light .logo-glitch__slice--ink {
   color: #e8e8e3;
+}
+
+.logo-glitch--light .logo-glitch__slice--blue {
+  color: #5eb8ff;
+}
+
+.site-header__logo:hover .logo-glitch__fx,
+.mobile-menu__logo:hover .logo-glitch__fx {
+  opacity: 1;
 }
 
 .site-header__logo:hover .logo-glitch__base,
 .mobile-menu__logo:hover .logo-glitch__base {
-  animation: logo-glitch-base 0.55s steps(2, end) 1;
+  animation: logo-glitch-hold 0.55s steps(1, end) 1;
 }
 
-.site-header__logo:hover .logo-glitch__layer--a,
-.mobile-menu__logo:hover .logo-glitch__layer--a {
-  opacity: 0.85;
-  color: #00e5ff;
-  animation: logo-glitch-a 0.55s steps(2, end) 1;
-  mix-blend-mode: multiply;
+.site-header__logo:hover .logo-glitch__slice--blue,
+.mobile-menu__logo:hover .logo-glitch__slice--blue {
+  animation: logo-glitch-blue 0.55s steps(1, end) 1;
 }
 
-.site-header__logo:hover .logo-glitch__layer--b,
-.mobile-menu__logo:hover .logo-glitch__layer--b {
-  opacity: 0.85;
-  color: var(--accent);
-  animation: logo-glitch-b 0.55s steps(2, end) 1;
-  mix-blend-mode: multiply;
+.site-header__logo:hover .logo-glitch__slice--red,
+.mobile-menu__logo:hover .logo-glitch__slice--red {
+  animation: logo-glitch-red 0.55s steps(1, end) 1;
 }
 
-.logo-glitch--light.logo-glitch .logo-glitch__layer--a {
-  mix-blend-mode: screen;
+.site-header__logo:hover .logo-glitch__slice--ink,
+.mobile-menu__logo:hover .logo-glitch__slice--ink {
+  animation: logo-glitch-ink 0.55s steps(1, end) 1;
 }
 
-.logo-glitch--light.logo-glitch .logo-glitch__layer--b {
-  mix-blend-mode: screen;
+.site-header__logo:hover .logo-glitch__base .site-header__logo-dot,
+.mobile-menu__logo:hover .logo-glitch__base .site-header__logo-dot {
+  animation: logo-dot-jitter 0.55s steps(1, end) 1;
 }
 
-.site-header__logo:hover .site-header__logo-dot,
-.mobile-menu__logo:hover .site-header__logo-dot {
-  animation: logo-dot-jitter 0.55s steps(2, end) 1;
-}
-
-@keyframes logo-glitch-base {
+/* Base briefly blanks while RGB slices take over (like reference overlay) */
+@keyframes logo-glitch-hold {
   0%,
-  100% {
-    transform: none;
-    clip-path: inset(0 0 0 0);
+  8% {
+    opacity: 1;
   }
-  20% {
-    transform: translate(1px, -1px);
-    clip-path: inset(12% 0 58% 0);
-  }
-  40% {
-    transform: translate(-1px, 1px);
-    clip-path: inset(48% 0 18% 0);
-  }
-  60% {
-    transform: translate(2px, 0);
-    clip-path: inset(8% 0 40% 0);
-  }
-  80% {
-    transform: translate(-2px, 0);
-    clip-path: inset(62% 0 8% 0);
-  }
-}
-
-@keyframes logo-glitch-a {
-  0%,
-  100% {
-    transform: translate(0);
-    clip-path: inset(0 0 100% 0);
+  10%,
+  88% {
     opacity: 0;
   }
-  15% {
-    transform: translate(3px, -1px);
-    clip-path: inset(10% 0 55% 0);
-    opacity: 0.9;
-  }
-  35% {
-    transform: translate(5px, 1px);
-    clip-path: inset(45% 0 20% 0);
-    opacity: 0.75;
-  }
-  55% {
-    transform: translate(2px, 0);
-    clip-path: inset(5% 0 70% 0);
-    opacity: 0.85;
-  }
-  75% {
-    transform: translate(4px, -1px);
-    clip-path: inset(70% 0 5% 0);
-    opacity: 0.7;
+  90%,
+  100% {
+    opacity: 1;
   }
 }
 
-@keyframes logo-glitch-b {
+/* Blue channel — left-shifted horizontal bands */
+@keyframes logo-glitch-blue {
   0%,
-  100% {
-    transform: translate(0);
-    clip-path: inset(0 0 100% 0);
+  8% {
     opacity: 0;
+    transform: translate(0, 0);
+    clip-path: inset(0 0 100% 0);
   }
-  18% {
-    transform: translate(-3px, 1px);
-    clip-path: inset(55% 0 10% 0);
-    opacity: 0.9;
+  10% {
+    opacity: 0.5;
+    transform: translate(-6px, 0);
+    clip-path: inset(14% 0 66% 0);
   }
-  38% {
-    transform: translate(-5px, -1px);
-    clip-path: inset(20% 0 45% 0);
-    opacity: 0.75;
+  22% {
+    opacity: 0.34;
+    transform: translate(-10px, 0);
+    clip-path: inset(46% 0 34% 0);
+  }
+  34% {
+    opacity: 0.5;
+    transform: translate(-4px, 0);
+    clip-path: inset(0 0 78% 0);
+  }
+  46% {
+    opacity: 0.42;
+    transform: translate(-8px, 0);
+    clip-path: inset(68% 0 8% 0);
   }
   58% {
-    transform: translate(-2px, 0);
-    clip-path: inset(65% 0 8% 0);
-    opacity: 0.85;
+    opacity: 0.5;
+    transform: translate(-12px, 0);
+    clip-path: inset(28% 0 52% 0);
   }
-  78% {
-    transform: translate(-4px, 1px);
-    clip-path: inset(8% 0 60% 0);
+  70% {
+    opacity: 0.38;
+    transform: translate(-5px, 0);
+    clip-path: inset(54% 0 22% 0);
+  }
+  82% {
+    opacity: 0.45;
+    transform: translate(-7px, 0);
+    clip-path: inset(8% 0 70% 0);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* Magenta channel — right-shifted bands (accent #F13353) */
+@keyframes logo-glitch-red {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translate(0, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  12% {
+    opacity: 0.72;
+    transform: translate(7px, 0);
+    clip-path: inset(48% 0 32% 0);
+  }
+  24% {
+    opacity: 0.48;
+    transform: translate(11px, 0);
+    clip-path: inset(0 0 72% 0);
+  }
+  36% {
     opacity: 0.7;
+    transform: translate(5px, 0);
+    clip-path: inset(72% 0 4% 0);
+  }
+  48% {
+    opacity: 0.55;
+    transform: translate(9px, 0);
+    clip-path: inset(20% 0 58% 0);
+  }
+  60% {
+    opacity: 0.72;
+    transform: translate(4px, 0);
+    clip-path: inset(58% 0 18% 0);
+  }
+  72% {
+    opacity: 0.5;
+    transform: translate(10px, 0);
+    clip-path: inset(6% 0 64% 0);
+  }
+  84% {
+    opacity: 0.62;
+    transform: translate(6px, 0);
+    clip-path: inset(38% 0 40% 0);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* Ink reconstruction slices between RGB flashes */
+@keyframes logo-glitch-ink {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translate(0, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(1px, 0);
+    clip-path: inset(0 0 82% 0);
+  }
+  26% {
+    opacity: 1;
+    transform: translate(-1px, 0);
+    clip-path: inset(20% 0 54% 0);
+  }
+  38% {
+    opacity: 1;
+    transform: translate(2px, 0);
+    clip-path: inset(48% 0 28% 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(0, 0);
+    clip-path: inset(68% 0 0 0);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(-2px, 0);
+    clip-path: inset(0 0 48% 0);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(1px, 0);
+    clip-path: inset(42% 0 20% 0);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(0, 0);
+    clip-path: inset(18% 0 0 0);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+    clip-path: inset(0 0 100% 0);
   }
 }
 
 @keyframes logo-dot-jitter {
   0%,
+  8%,
+  90%,
   100% {
     transform: none;
   }
-  25% {
-    transform: translate(2px, -1px) rotate(12deg);
+  20% {
+    transform: translate(3px, -1px);
   }
-  50% {
-    transform: translate(-2px, 1px) rotate(-8deg);
+  40% {
+    transform: translate(-3px, 1px);
   }
-  75% {
-    transform: translate(1px, 0) rotate(4deg);
+  60% {
+    transform: translate(2px, 0);
+  }
+  80% {
+    transform: translate(-2px, -1px);
   }
 }
 

@@ -82,15 +82,25 @@ export function Header() {
       <header className="site-header">
         <div className="site-header__inner">
           <a className="site-header__logo cursor-hover" href="#hero" aria-label="Back to top">
-            <span className="logo-glitch" data-text="SHARIAR">
-              <span className="logo-glitch__base">SHARIAR</span>
-              <span className="logo-glitch__layer logo-glitch__layer--a" aria-hidden>
+            <span className="logo-glitch">
+              <span className="logo-glitch__base">
                 SHARIAR
+                <span className="site-header__logo-dot" aria-hidden />
               </span>
-              <span className="logo-glitch__layer logo-glitch__layer--b" aria-hidden>
-                SHARIAR
+              <span className="logo-glitch__fx" aria-hidden>
+                <span className="logo-glitch__slice logo-glitch__slice--blue">
+                  SHARIAR
+                  <span className="site-header__logo-dot" />
+                </span>
+                <span className="logo-glitch__slice logo-glitch__slice--red">
+                  SHARIAR
+                  <span className="site-header__logo-dot" />
+                </span>
+                <span className="logo-glitch__slice logo-glitch__slice--ink">
+                  SHARIAR
+                  <span className="site-header__logo-dot" />
+                </span>
               </span>
-              <span className="site-header__logo-dot" aria-hidden />
             </span>
           </a>
 
@@ -159,15 +169,25 @@ export function Header() {
       >
         <div className="mobile-menu__bar">
           <a className="mobile-menu__logo" href="#hero" onClick={closeMenu}>
-            <span className="logo-glitch logo-glitch--light" data-text="SHARIAR">
-              <span className="logo-glitch__base">SHARIAR</span>
-              <span className="logo-glitch__layer logo-glitch__layer--a" aria-hidden>
+            <span className="logo-glitch logo-glitch--light">
+              <span className="logo-glitch__base">
                 SHARIAR
+                <span className="site-header__logo-dot" aria-hidden />
               </span>
-              <span className="logo-glitch__layer logo-glitch__layer--b" aria-hidden>
-                SHARIAR
+              <span className="logo-glitch__fx" aria-hidden>
+                <span className="logo-glitch__slice logo-glitch__slice--blue">
+                  SHARIAR
+                  <span className="site-header__logo-dot" />
+                </span>
+                <span className="logo-glitch__slice logo-glitch__slice--red">
+                  SHARIAR
+                  <span className="site-header__logo-dot" />
+                </span>
+                <span className="logo-glitch__slice logo-glitch__slice--ink">
+                  SHARIAR
+                  <span className="site-header__logo-dot" />
+                </span>
               </span>
-              <span className="site-header__logo-dot" aria-hidden />
             </span>
           </a>
           <button type="button" className="mobile-menu__close" onClick={closeMenu} aria-label="Close menu">
