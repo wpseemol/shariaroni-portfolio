@@ -1394,7 +1394,7 @@ html.is-wordmark-hover * {
     display: block;
 }
 
-/* —— Services + Experience (one viewport) —— */
+/* —— Services + Experience (one viewport, ref proportions) —— */
 .services {
     position: relative;
     background: #080807;
@@ -1407,8 +1407,9 @@ html.is-wordmark-hover * {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: clamp(88px, 11vh, 120px) 0 clamp(36px, 5vh, 56px);
+    justify-content: flex-start;
+    gap: clamp(28px, 4.5vh, 52px);
+    padding: clamp(80px, 10vh, 108px) 0 clamp(32px, 4.5vh, 52px);
 }
 
 .services__grid {
@@ -1422,17 +1423,19 @@ html.is-wordmark-hover * {
     border-top: 1px solid rgba(56, 56, 56, 0.9);
     border-bottom: 1px solid rgba(56, 56, 56, 0.9);
     flex: 0 0 auto;
+    max-height: 38vh;
 }
 
 .services__card {
-    padding: clamp(32px, 4.5vh, 52px) clamp(20px, 2.2vw, 36px) clamp(40px, 5.5vh, 64px);
+    padding: clamp(18px, 2.4vh, 28px) clamp(16px, 1.8vw, 28px) clamp(22px, 3vh, 36px);
     border-right: 1px solid rgba(56, 56, 56, 0.9);
-    min-height: clamp(240px, 34vh, 380px);
+    min-height: 0;
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    gap: clamp(16px, 2.2vh, 28px);
+    gap: clamp(10px, 1.4vh, 16px);
 }
 
 .services__card:last-child {
@@ -1440,11 +1443,13 @@ html.is-wordmark-hover * {
 }
 
 .services__icon {
-    width: clamp(120px, 12vw, 220px);
+    width: clamp(150px, 13vw, 250px);
     height: auto;
-    max-width: 100%;
+    max-width: min(100%, 42vh);
+    max-height: min(250px, 22vh);
+    object-fit: contain;
     display: block;
-    margin-bottom: clamp(8px, 1.2vh, 16px);
+    margin-bottom: clamp(4px, 0.8vh, 10px);
 }
 
 .services__title {
@@ -1470,12 +1475,12 @@ html.is-wordmark-hover * {
 
 .experience {
     display: grid;
-    grid-template-columns: minmax(240px, 0.42fr) minmax(0, 1fr);
+    grid-template-columns: minmax(260px, 0.4fr) minmax(0, 1fr);
     gap: clamp(40px, 6vw, 88px);
     align-items: stretch;
     width: 100%;
     max-width: 1920px;
-    margin: clamp(40px, 6vh, 72px) auto 0;
+    margin: 0 auto;
     padding: 0 32px;
     flex: 1 1 auto;
     min-height: 0;
@@ -1486,9 +1491,10 @@ html.is-wordmark-hover * {
     flex-direction: column;
     align-items: flex-start;
     justify-content: space-between;
-    gap: clamp(48px, 6vh, 80px);
+    gap: clamp(56px, 8vh, 120px);
     min-height: 100%;
-    padding: clamp(8px, 1.5vh, 16px) 0 clamp(4px, 1vh, 12px);
+    height: 100%;
+    padding: clamp(12px, 2vh, 24px) 0;
 }
 
 .experience__heading {
@@ -1497,7 +1503,7 @@ html.is-wordmark-hover * {
     flex-direction: column;
     font-family: var(--font);
     font-weight: 700;
-    font-size: clamp(42px, 5.2vw, 78px);
+    font-size: clamp(48px, 6.2vw, 78px);
     line-height: 0.9;
     letter-spacing: -0.045em;
     color: #e8e8e3;
@@ -1578,9 +1584,9 @@ html.is-wordmark-hover * {
     position: relative;
     isolation: isolate;
     width: 100%;
-    min-height: clamp(84px, 10vh, 112px);
+    min-height: clamp(96px, 12vh, 120px);
     margin: 0;
-    padding: clamp(20px, 2.4vh, 28px) 0;
+    padding: clamp(22px, 2.8vh, 32px) 0;
     border: 0;
     background: transparent;
     color: #e8e8e3;
@@ -1727,16 +1733,18 @@ html.is-wordmark-hover * {
 .experience__panel {
     position: relative;
     z-index: 1;
-    padding: 4px 12px 24px;
+    height: 0;
     overflow: hidden;
+    opacity: 0;
+    will-change: height, opacity;
 }
 
-.experience__panel[hidden] {
-    display: none;
+.experience__panel-inner {
+    padding: 8px 12px 28px;
 }
 
 .experience__panel p {
-    margin: 16px 0 0;
+    margin: 12px 0 0;
     max-width: 42rem;
     font-family: var(--font);
     font-weight: 500;
@@ -1744,6 +1752,25 @@ html.is-wordmark-hover * {
     line-height: 1.15;
     letter-spacing: -0.02em;
     color: #797979;
+}
+
+.experience__item.is-open .experience__bg {
+    transform: scaleX(1);
+}
+
+.experience__item.is-open .experience__trigger {
+    color: #080807;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.experience__item.is-open .experience__role-title,
+.experience__item.is-open .experience__role-company {
+    transform: translate3d(8px, 0, 0);
+}
+
+.experience__item.is-open .experience__mark span {
+    background: #080807;
 }
 
 @media (max-width: 1100px) {

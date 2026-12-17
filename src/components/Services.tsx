@@ -18,8 +18,10 @@ function DownloadIcon() {
 export function Services() {
   const rootRef = useRef<HTMLElement>(null)
   const cvRef = useRef<HTMLAnchorElement>(null)
+  const panelRefs = useRef<(HTMLDivElement | null)[]>([])
+  const openIndexRef = useRef<number | null>(null)
   const baseId = useId()
-  const [openIndex, setOpenIndex] = useState<number | null>(0)
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
   const [hoverIndex, setHoverIndex] = useState<number | null>(null)
 
   useEffect(() => {
@@ -39,6 +41,11 @@ export function Services() {
           trigger: root,
           start: 'top 70%',
         },
+      })
+
+      panelRefs.current.forEach((panel) => {
+        if (!panel) return
+        gsap.set(panel, { height: 0, opacity: 0 })
       })
     }, root)
 
@@ -112,6 +119,54 @@ export function Services() {
     }
   }, [])
 
+  const animatePanel = (index: number, open: boolean) => {
+    const panel = panelRefs.current[index]
+    if (!panel) return
+    const inner = panel.querySelector<HTMLElement>('.experience__panel-inner')
+    gsap.killTweensOf(panel)
+    if (inner) gsap.killTweensOf(inner)
+
+    if (open) {
+      gsap.set(panel, { height: 'auto', opacity: 1 })
+      const target = panel.offsetHeight
+      gsap.fromTo(
+        panel,
+        { height: 0, opacity: 0 },
+        { height: target, opacity: 1, duration: 0.48, ease: 'power3.inOut' },
+      )
+      if (inner) {
+        gsap.fromTo(
+          inner,
+          { y: -12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.42, delay: 0.06, ease: 'power2.out' },
+        )
+      }
+      return
+    }
+
+    gsap.to(panel, {
+      height: 0,
+      opacity: 0,
+      duration: 0.36,
+      ease: 'power3.inOut',
+    })
+    if (inner) {
+      gsap.to(inner, { y: -8, opacity: 0, duration: 0.24, ease: 'power2.in' })
+    }
+  }
+
+  const toggleItem = (index: number) => {
+    const prev = openIndexRef.current
+    const next = prev === index ? null : index
+
+    if (prev !== null && prev !== next) animatePanel(prev, false)
+    if (next !== null) animatePanel(next, true)
+    else if (prev === index) animatePanel(index, false)
+
+    openIndexRef.current = next
+    setOpenIndex(next)
+  }
+
   const activeIndex = hoverIndex ?? openIndex
 
   return (
@@ -181,7 +236,7 @@ export function Services() {
                   className="experience__trigger"
                   aria-expanded={open}
                   aria-controls={panelId}
-                  onClick={() => setOpenIndex((prev) => (prev === index ? null : index))}
+                  onClick={() => toggleItem(index)}
                 >
                   <span className="experience__bg" aria-hidden />
 
@@ -201,9 +256,14 @@ export function Services() {
                   className="experience__panel"
                   id={panelId}
                   role="region"
-                  hidden={!open}
+                  aria-hidden={!open}
+                  ref={(node) => {
+                    panelRefs.current[index] = node
+                  }}
                 >
-                  <p>{item.summary}</p>
+                  <div className="experience__panel-inner">
+                    <p>{item.summary}</p>
+                  </div>
                 </div>
               </div>
             )
