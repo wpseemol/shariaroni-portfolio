@@ -3,12 +3,14 @@ import { Hero } from './components/Hero'
 import { About } from './components/About'
 import { Services } from './components/Services'
 import { SectionStub } from './components/SectionStub'
+import { ScrollGlass } from './components/ScrollGlass'
 import { site } from './data/site'
 
 export default function App() {
   return (
     <>
       <div id="grained-overlay" aria-hidden />
+      <ScrollGlass />
       <Header />
       <main>
         <Hero />

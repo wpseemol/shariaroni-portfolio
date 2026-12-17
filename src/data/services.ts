@@ -30,7 +30,6 @@ export const experience = {
       dates: '2021 – Now',
       summary:
         'Leading product UI, design systems, and interaction design for digital products — from research and flows to high-fidelity interfaces shipped with engineering teams.',
-      image: '/shariaroni_images/imgi_43_d5330.png',
     },
     {
       role: 'Graphic Designer & Video Editor',
@@ -38,7 +37,6 @@ export const experience = {
       dates: '2019 – 2021',
       summary:
         'Brand visuals, motion, and campaign creatives across print and digital — logos, social systems, and edited video for product and marketing launches.',
-      image: '/shariaroni_images/imgi_44_f294a.png',
     },
     {
       role: 'UI/UX & Web Designer',
@@ -46,7 +44,6 @@ export const experience = {
       dates: '2018 – 2019',
       summary:
         'Designed responsive websites and product interfaces with a focus on clear hierarchy, conversion-minded layouts, and handoff-ready design files.',
-      image: '/shariaroni_images/imgi_45_1e976.png',
     },
   ],
 } as const

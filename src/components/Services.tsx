@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 function DownloadIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M12 5v14" />
       <path d="m19 12-7 7-7-7" />
     </svg>
@@ -17,6 +17,7 @@ function DownloadIcon() {
 
 export function Services() {
   const rootRef = useRef<HTMLElement>(null)
+  const cvRef = useRef<HTMLAnchorElement>(null)
   const baseId = useId()
   const [openIndex, setOpenIndex] = useState<number | null>(0)
   const [hoverIndex, setHoverIndex] = useState<number | null>(null)
@@ -44,6 +45,73 @@ export function Services() {
     return () => ctx.revert()
   }, [])
 
+  useEffect(() => {
+    const cv = cvRef.current
+    if (!cv) return
+
+    const labelCurrent = cv.querySelector<HTMLElement>('[data-cv-label="current"]')
+    const labelIncoming = cv.querySelector<HTMLElement>('[data-cv-label="incoming"]')
+    const iconCurrent = cv.querySelector<HTMLElement>('[data-cv-icon="current"]')
+    const iconIncoming = cv.querySelector<HTMLElement>('[data-cv-icon="incoming"]')
+    if (!labelCurrent || !labelIncoming || !iconCurrent || !iconIncoming) return
+
+    const parts = [labelCurrent, labelIncoming, iconCurrent, iconIncoming]
+    gsap.set([labelIncoming, iconIncoming], { yPercent: -110, opacity: 0 })
+    gsap.set([labelCurrent, iconCurrent], { yPercent: 0, opacity: 1 })
+
+    const enter = () => {
+      gsap.killTweensOf(parts)
+      gsap.to([labelCurrent, iconCurrent], {
+        yPercent: 110,
+        opacity: 0,
+        duration: 0.38,
+        ease: 'power3.inOut',
+        stagger: 0.04,
+      })
+      gsap.fromTo(
+        [labelIncoming, iconIncoming],
+        { yPercent: -110, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.38,
+          ease: 'power3.inOut',
+          stagger: 0.04,
+        },
+      )
+    }
+
+    const leave = () => {
+      gsap.killTweensOf(parts)
+      gsap.to([labelIncoming, iconIncoming], {
+        yPercent: -110,
+        opacity: 0,
+        duration: 0.34,
+        ease: 'power3.inOut',
+        stagger: 0.03,
+      })
+      gsap.fromTo(
+        [labelCurrent, iconCurrent],
+        { yPercent: 110, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.34,
+          ease: 'power3.inOut',
+          stagger: 0.03,
+        },
+      )
+    }
+
+    cv.addEventListener('pointerenter', enter)
+    cv.addEventListener('pointerleave', leave)
+    return () => {
+      cv.removeEventListener('pointerenter', enter)
+      cv.removeEventListener('pointerleave', leave)
+      gsap.killTweensOf(parts)
+    }
+  }, [])
+
   const activeIndex = hoverIndex ?? openIndex
 
   return (
@@ -65,10 +133,32 @@ export function Services() {
             <span>{experience.yearsLabel}</span>
           </h2>
 
-          <a className="experience__cv" href={site.cvHref} target="_blank" rel="noreferrer">
-            <span className="experience__cv-label">Download CV</span>
+          <a
+            className="experience__cv"
+            href={site.cvHref}
+            target="_blank"
+            rel="noreferrer"
+            ref={cvRef}
+          >
+            <span className="experience__cv-label">
+              <span className="experience__cv-swap">
+                <span className="experience__cv-swap-item" data-cv-label="current">
+                  Download CV
+                </span>
+                <span className="experience__cv-swap-item" data-cv-label="incoming" aria-hidden>
+                  Download CV
+                </span>
+              </span>
+            </span>
             <span className="experience__cv-icon">
-              <DownloadIcon />
+              <span className="experience__cv-swap experience__cv-swap--icon">
+                <span className="experience__cv-swap-item" data-cv-icon="current">
+                  <DownloadIcon />
+                </span>
+                <span className="experience__cv-swap-item" data-cv-icon="incoming" aria-hidden>
+                  <DownloadIcon />
+                </span>
+              </span>
             </span>
           </a>
         </div>
@@ -114,10 +204,6 @@ export function Services() {
                   hidden={!open}
                 >
                   <p>{item.summary}</p>
-                </div>
-
-                <div className={`experience__preview${hot ? ' is-visible' : ''}`} aria-hidden={!hot}>
-                  <img src={item.image} alt="" loading="lazy" />
                 </div>
               </div>
             )
