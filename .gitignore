@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+dist-ssr/
+*.local
+
+# Editor / OS
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs / env
+logs/
+*.log
+.env
+.env.*
+!.env.example
+
+# Vite
+.vite/
+
+# All images (kept locally, not committed)
+public/shariaroni_images/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.svg
+*.ico
+*.bmp
+*.avif
+*.tiff
+*.tif
