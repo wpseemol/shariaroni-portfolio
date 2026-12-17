@@ -77,14 +77,20 @@ export function Header() {
   }, [])
 
   useEffect(() => {
-    const about = document.getElementById('about')
-    if (!about) return
+    const darkSections = ['about', 'services']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el))
+    if (!darkSections.length) return
 
     const update = () => {
-      const rect = about.getBoundingClientRect()
       // Midpoint of the fixed header bar (top: 32px, height: 38px)
       const probeY = 51
-      setOnDark(rect.top <= probeY && rect.bottom >= probeY)
+      setOnDark(
+        darkSections.some((section) => {
+          const rect = section.getBoundingClientRect()
+          return rect.top <= probeY && rect.bottom >= probeY
+        }),
+      )
     }
 
     update()

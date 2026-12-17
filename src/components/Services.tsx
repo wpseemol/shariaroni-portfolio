@@ -1,0 +1,129 @@
+import { useEffect, useId, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { experience, services } from '../data/services'
+import { site } from '../data/site'
+
+gsap.registerPlugin(ScrollTrigger)
+
+function DownloadIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M12 5v14" />
+      <path d="m19 12-7 7-7-7" />
+    </svg>
+  )
+}
+
+export function Services() {
+  const rootRef = useRef<HTMLElement>(null)
+  const baseId = useId()
+  const [openIndex, setOpenIndex] = useState<number | null>(0)
+  const [hoverIndex, setHoverIndex] = useState<number | null>(null)
+
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+
+    const ctx = gsap.context(() => {
+      const bits = root.querySelectorAll('[data-reveal]')
+      gsap.set(bits, { opacity: 0, y: 28 })
+      gsap.to(bits, {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        stagger: 0.06,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: root,
+          start: 'top 70%',
+        },
+      })
+    }, root)
+
+    return () => ctx.revert()
+  }, [])
+
+  const activeIndex = hoverIndex ?? openIndex
+
+  return (
+    <section className="services" id="services" ref={rootRef}>
+      <div className="services__grid">
+        {services.map((item) => (
+          <article className="services__card" key={item.title} data-reveal>
+            <img className="services__icon" src={item.icon} alt="" width={96} height={96} />
+            <h3 className="services__title">{item.title}</h3>
+            <p className="services__body">{item.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div className="experience">
+        <div className="experience__aside" data-reveal>
+          <h2 className="experience__heading">
+            <span>Experience</span>
+            <span>{experience.yearsLabel}</span>
+          </h2>
+
+          <a className="experience__cv" href={site.cvHref} target="_blank" rel="noreferrer">
+            <span className="experience__cv-label">Download CV</span>
+            <span className="experience__cv-icon">
+              <DownloadIcon />
+            </span>
+          </a>
+        </div>
+
+        <div className="experience__list" data-reveal>
+          {experience.items.map((item, index) => {
+            const open = openIndex === index
+            const hot = activeIndex === index
+            const panelId = `${baseId}-details-${index}`
+
+            return (
+              <div
+                className={`experience__item${hot ? ' is-hot' : ''}${open ? ' is-open' : ''}`}
+                key={`${item.role}-${item.company}`}
+                onMouseEnter={() => setHoverIndex(index)}
+                onMouseLeave={() => setHoverIndex(null)}
+              >
+                <button
+                  type="button"
+                  className="experience__trigger"
+                  aria-expanded={open}
+                  aria-controls={panelId}
+                  onClick={() => setOpenIndex((prev) => (prev === index ? null : index))}
+                >
+                  <span className="experience__bg" aria-hidden />
+
+                  <span className="experience__role">
+                    <span className="experience__role-title">{item.role}</span>
+                    <span className="experience__role-company">{item.company}</span>
+                  </span>
+
+                  <span className="experience__dates">{item.dates}</span>
+
+                  <span className="experience__mark" aria-hidden>
+                    <span />
+                  </span>
+                </button>
+
+                <div
+                  className="experience__panel"
+                  id={panelId}
+                  role="region"
+                  hidden={!open}
+                >
+                  <p>{item.summary}</p>
+                </div>
+
+                <div className={`experience__preview${hot ? ' is-visible' : ''}`} aria-hidden={!hot}>
+                  <img src={item.image} alt="" loading="lazy" />
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
