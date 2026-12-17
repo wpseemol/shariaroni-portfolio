@@ -50,18 +50,34 @@ export function Header() {
     <header className="site-header">
       <div className="site-header__inner">
         <a className="site-header__logo cursor-hover" href="#hero" aria-label="Back to top">
-          <img src="/shariaroni_images/logo-saki.svg" alt={site.brand} />
+          <span className="site-header__logo-text">
+            SHARIAR<span className="site-header__logo-dot" aria-hidden />
+          </span>
         </a>
 
         <nav className="site-header__nav" aria-label="Primary">
           {site.nav.map((item) => (
-            <a key={item.id} className="site-header__nav-item" href={`#${item.id}`}>
-              {item.label}
+            <a
+              key={item.id}
+              className="site-header__nav-item"
+              href={item.href ?? `#${item.id}`}
+              {...(item.href ? { target: '_blank', rel: 'noreferrer' } : {})}
+            >
+              <span className="site-header__nav-label">{item.label}</span>
+              <span className="site-header__nav-mark" aria-hidden />
             </a>
           ))}
-          <a className="site-header__nav-item site-header__nav-cv" href={site.cvHref}>
-            CV
-            <CvArrowIcon />
+          <a
+            className="site-header__nav-item site-header__nav-cv"
+            href={site.cvHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span className="site-header__nav-label">CV</span>
+            <span className="site-header__nav-cv-icon">
+              <CvArrowIcon />
+            </span>
+            <span className="site-header__nav-mark" aria-hidden />
           </a>
         </nav>
 
