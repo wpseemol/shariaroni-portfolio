@@ -96,10 +96,6 @@ export function Header() {
                   SHARIAR
                   <span className="site-header__logo-dot" />
                 </span>
-                <span className="logo-glitch__slice logo-glitch__slice--ink">
-                  SHARIAR
-                  <span className="site-header__logo-dot" />
-                </span>
               </span>
             </span>
           </a>
@@ -180,10 +176,6 @@ export function Header() {
                   <span className="site-header__logo-dot" />
                 </span>
                 <span className="logo-glitch__slice logo-glitch__slice--red">
-                  SHARIAR
-                  <span className="site-header__logo-dot" />
-                </span>
-                <span className="logo-glitch__slice logo-glitch__slice--ink">
                   SHARIAR
                   <span className="site-header__logo-dot" />
                 </span>
