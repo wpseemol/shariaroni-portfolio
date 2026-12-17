@@ -82,8 +82,15 @@ export function Header() {
       <header className="site-header">
         <div className="site-header__inner">
           <a className="site-header__logo cursor-hover" href="#hero" aria-label="Back to top">
-            <span className="site-header__logo-text">
-              SHARIAR<span className="site-header__logo-dot" aria-hidden />
+            <span className="logo-glitch" data-text="SHARIAR">
+              <span className="logo-glitch__base">SHARIAR</span>
+              <span className="logo-glitch__layer logo-glitch__layer--a" aria-hidden>
+                SHARIAR
+              </span>
+              <span className="logo-glitch__layer logo-glitch__layer--b" aria-hidden>
+                SHARIAR
+              </span>
+              <span className="site-header__logo-dot" aria-hidden />
             </span>
           </a>
 
@@ -152,7 +159,16 @@ export function Header() {
       >
         <div className="mobile-menu__bar">
           <a className="mobile-menu__logo" href="#hero" onClick={closeMenu}>
-            SHARIAR<span className="site-header__logo-dot" aria-hidden />
+            <span className="logo-glitch logo-glitch--light" data-text="SHARIAR">
+              <span className="logo-glitch__base">SHARIAR</span>
+              <span className="logo-glitch__layer logo-glitch__layer--a" aria-hidden>
+                SHARIAR
+              </span>
+              <span className="logo-glitch__layer logo-glitch__layer--b" aria-hidden>
+                SHARIAR
+              </span>
+              <span className="site-header__logo-dot" aria-hidden />
+            </span>
           </a>
           <button type="button" className="mobile-menu__close" onClick={closeMenu} aria-label="Close menu">
             <span>Close</span>
@@ -201,6 +217,8 @@ export function Header() {
           </a>
         </div>
 
+        <div className="mobile-menu__static" aria-hidden />
+        <div className="mobile-menu__static mobile-menu__static--scan" aria-hidden />
         <div className="mobile-menu__art" aria-hidden>
           <img src="/shariaroni_images/art-geijutsu.svg" alt="" />
         </div>
