@@ -119,7 +119,7 @@ export function Services() {
       <div className="services__grid">
         {services.map((item) => (
           <article className="services__card" key={item.title} data-reveal>
-            <img className="services__icon" src={item.icon} alt="" width={96} height={96} />
+            <img className="services__icon" src={item.icon} alt="" width={250} height={250} />
             <h3 className="services__title">{item.title}</h3>
             <p className="services__body">{item.body}</p>
           </article>
