@@ -2,31 +2,51 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { site } from '../data/site'
-import { UiDesignObject } from './UiDesignObject'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const PROFILE_SRC = '/shariaroni_images/profile-shariar.webp'
+
 export function About() {
   const rootRef = useRef<HTMLElement>(null)
+  const mediaRef = useRef<HTMLDivElement>(null)
+  const imageRef = useRef<HTMLImageElement>(null)
 
   useEffect(() => {
     const root = rootRef.current
-    if (!root) return
+    const media = mediaRef.current
+    const image = imageRef.current
+    if (!root || !media || !image) return
 
     const ctx = gsap.context(() => {
       const bits = root.querySelectorAll('[data-reveal]')
-      gsap.set(bits, { opacity: 0, y: 32 })
+      gsap.set(bits, { opacity: 0, y: 28 })
       gsap.to(bits, {
         opacity: 1,
         y: 0,
-        duration: 0.9,
-        stagger: 0.1,
+        duration: 0.85,
+        stagger: 0.08,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: root,
-          start: 'top 72%',
+          start: 'top 70%',
         },
       })
+
+      gsap.fromTo(
+        image,
+        { yPercent: -12 },
+        {
+          yPercent: 12,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: media,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        },
+      )
     }, root)
 
     return () => ctx.revert()
@@ -35,37 +55,40 @@ export function About() {
   return (
     <section className="about" id="about" ref={rootRef}>
       <div className="about__inner">
-        <div className="about__copy">
-          <p className="about__eyebrow" data-reveal>
-            About
-          </p>
-          <h2 className="about__title" data-reveal>
-            Design that
-            <br />
-            <span>feels inevitable</span>
-          </h2>
-          <p className="about__body" data-reveal>
-            {site.about}
-          </p>
-          <ul className="about__meta" data-reveal>
-            <li>
-              <span>Role</span>
-              <strong>{site.role}</strong>
-            </li>
-            <li>
-              <span>Experience</span>
-              <strong>7+ years</strong>
-            </li>
-            <li>
-              <span>Based</span>
-              <strong>{site.location}</strong>
-            </li>
-          </ul>
+        <div className="about__media" ref={mediaRef} data-reveal>
+          <img
+            ref={imageRef}
+            className="about__photo"
+            src={PROFILE_SRC}
+            alt={`${site.name} portrait`}
+            width={562}
+            height={630}
+            decoding="async"
+          />
         </div>
 
-        <div className="about__stage" data-reveal>
-          <UiDesignObject />
-          <p className="about__hint">Move your cursor — layers respond</p>
+        <div className="about__copy">
+          <h2 className="about__heading" data-reveal>
+            About me
+          </h2>
+
+          <p className="about__intro" data-reveal>
+            Hi There!
+            <br />
+            I&apos;m <span>{site.name}</span>
+          </p>
+
+          <ul className="about__tags" data-reveal>
+            {site.aboutTags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+
+          {site.aboutParagraphs.map((paragraph) => (
+            <p className="about__body" data-reveal key={paragraph.slice(0, 24)}>
+              {paragraph}
+            </p>
+          ))}
         </div>
       </div>
     </section>

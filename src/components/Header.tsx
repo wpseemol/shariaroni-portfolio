@@ -57,6 +57,7 @@ function CloseIcon() {
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [onDark, setOnDark] = useState(false)
 
   useEffect(() => {
     document.documentElement.classList.toggle('is-menu-open', menuOpen)
@@ -75,11 +76,31 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  useEffect(() => {
+    const about = document.getElementById('about')
+    if (!about) return
+
+    const update = () => {
+      const rect = about.getBoundingClientRect()
+      // Midpoint of the fixed header bar (top: 32px, height: 38px)
+      const probeY = 51
+      setOnDark(rect.top <= probeY && rect.bottom >= probeY)
+    }
+
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
   const closeMenu = () => setMenuOpen(false)
 
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header${onDark ? ' site-header--on-dark' : ''}`}>
         <div className="site-header__inner">
           <a className="site-header__logo cursor-hover" href="#hero" aria-label="Back to top">
             <span className="logo-glitch">

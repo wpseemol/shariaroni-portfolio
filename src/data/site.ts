@@ -12,8 +12,18 @@ export const site = {
   },
   subtitle:
     '7+ years of experience crafting digital products that are clear, meaningful and built to scale. I partner with teams to turn complexity into simple, intuitive experiences.',
+  aboutTags: [
+    'Graphic Designer',
+    'Video Editor',
+    'UI/UX Designer',
+    'Web Developer',
+  ] as const,
+  aboutParagraphs: [
+    "I'm a passionate and detail-oriented Graphic Designer, Video Editor, UI/UX Designer, and Web Developer with a mission to turn ideas into visually compelling experiences. Whether it's designing a logo, editing a video, creating an immersive UI, or building a dynamic website, I approach each project with creativity, precision, and purpose.",
+    "With several years of experience in the digital design industry, I've had the opportunity to work on a wide variety of projects, helping clients and companies bring their visions to life.",
+  ] as const,
   about:
-    'I design interfaces and product systems that stay clear under pressure — from research and flows to high-fidelity UI. Layers, states, and interaction models are shaped so teams can ship work that feels simple, intentional, and ready to scale.',
+    "I'm a passionate and detail-oriented Graphic Designer, Video Editor, UI/UX Designer, and Web Developer with a mission to turn ideas into visually compelling experiences. Whether it's designing a logo, editing a video, creating an immersive UI, or building a dynamic website, I approach each project with creativity, precision, and purpose. With several years of experience in the digital design industry, I've had the opportunity to work on a wide variety of projects, helping clients and companies bring their visions to life.",
   servicesBody:
     'Product UI, design systems, interaction design, and UX research — end-to-end craft for digital products.',
   processBody:
