@@ -301,17 +301,17 @@ export function Work() {
     const mm = gsap.matchMedia(root)
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo(
-        root.querySelectorAll('.work__heading-line > span'),
-        { yPercent: 110, rotate: 4 },
-        {
-          yPercent: 0,
-          rotate: 0,
-          ease: 'none',
-          stagger: 0.15,
-          scrollTrigger: { trigger: root, start: 'top 95%', end: 'top 45%', scrub: 0.8 },
+      gsap.from(root.querySelectorAll('.work__heading-line > span'), {
+        yPercent: 115,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'expo.out',
+        scrollTrigger: {
+          trigger: root,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse',
         },
-      )
+      })
 
       const explore = root.querySelector('.work__explore')
       if (explore) {
