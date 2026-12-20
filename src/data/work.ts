@@ -2,6 +2,7 @@ export type WorkItem = {
   id: string
   title: string
   image: string
+  fgImage?: string
   url: string
   tags: readonly string[]
   summary: string

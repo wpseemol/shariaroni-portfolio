@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react'
-import type { ReactNode } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
+import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { site } from '../data/site'
-import { work } from '../data/work'
+import { work, type WorkItem } from '../data/work'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -46,6 +46,251 @@ const SOCIAL_ICONS: ReadonlyArray<{ label: string; href: string; icon: ReactNode
   },
 ]
 
+function WorkMedia({ item }: { item: WorkItem }) {
+  const cardRef = useRef<HTMLAnchorElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const backRef = useRef<HTMLDivElement>(null)
+  const frontRef = useRef<HTMLDivElement>(null)
+  const glowRef = useRef<HTMLDivElement>(null)
+  const rimRef = useRef<HTMLDivElement>(null)
+  const blurTlRef = useRef<gsap.core.Timeline | null>(null)
+
+  const pulseBlur = useCallback(() => {
+    const stage = stageRef.current
+    if (!stage) return
+    if (blurTlRef.current) {
+      blurTlRef.current.kill()
+      blurTlRef.current = null
+    }
+    gsap.killTweensOf(stage, 'filter')
+    const tl = gsap.timeline({
+      onComplete: () => {
+        stage.style.removeProperty('filter')
+        gsap.set(stage, { clearProps: 'filter' })
+        blurTlRef.current = null
+      },
+    })
+    blurTlRef.current = tl
+    tl.to(stage, { filter: 'blur(6px)', duration: 0.08, ease: 'power2.out' }).to(stage, {
+      filter: 'blur(0px)',
+      duration: 0.16,
+      ease: 'power2.inOut',
+    })
+  }, [])
+
+  useEffect(() => {
+    const card = cardRef.current
+    const stage = stageRef.current
+    const back = backRef.current
+    const front = frontRef.current
+    const glow = glowRef.current
+    const rim = rimRef.current
+
+    return () => {
+      blurTlRef.current?.kill()
+      gsap.killTweensOf([card, stage, back, front, glow, rim])
+    }
+  }, [])
+
+  const handleEnter = useCallback(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    pulseBlur()
+    if (stageRef.current) {
+      gsap.to(stageRef.current, {
+        scale: 1.07,
+        duration: 0.45,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      })
+    }
+    if (glowRef.current) {
+      gsap.to(glowRef.current, {
+        opacity: 0.38,
+        duration: 0.35,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      })
+    }
+    if (rimRef.current) {
+      gsap.to(rimRef.current, {
+        opacity: 1,
+        duration: 0.35,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      })
+    }
+  }, [pulseBlur])
+
+  const handleMove = useCallback((e: ReactPointerEvent<HTMLAnchorElement>) => {
+    const card = cardRef.current
+    if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    if (!blurTlRef.current && stageRef.current?.style.filter) {
+      stageRef.current.style.removeProperty('filter')
+      gsap.set(stageRef.current, { clearProps: 'filter' })
+    }
+
+    const rect = card.getBoundingClientRect()
+    if (rect.width === 0 || rect.height === 0) return
+
+    const rx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2))
+    const ry = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2))
+    const px = ((e.clientX - rect.left) / rect.width) * 100
+    const py = ((e.clientY - rect.top) / rect.height) * 100
+
+    if (glowRef.current) {
+      glowRef.current.style.background = `radial-gradient(circle 280px at ${px.toFixed(1)}% ${py.toFixed(1)}%, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 70%)`
+    }
+
+    gsap.to(card, {
+      x: rx * 9,
+      y: ry * 7,
+      duration: 0.36,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    })
+
+    if (backRef.current) {
+      gsap.to(backRef.current, {
+        x: -rx * 7,
+        y: -ry * 5,
+        rotateY: rx * 3.5,
+        rotateX: -ry * 3,
+        z: -16,
+        opacity: 0.72,
+        duration: 0.32,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      })
+    }
+
+    if (frontRef.current) {
+      const sx = (rx * 12).toFixed(1)
+      const sy = (ry * 10 + 14).toFixed(1)
+      const sb = (20 + Math.abs(rx) * 4).toFixed(1)
+      gsap.to(frontRef.current, {
+        x: -rx * 24,
+        y: -ry * 18,
+        rotateY: rx * 8.5,
+        rotateX: -ry * 7.5,
+        z: 36,
+        boxShadow: `${sx}px ${sy}px ${sb}px rgba(0, 0, 0, 0.48)`,
+        duration: 0.38,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      })
+    }
+  }, [])
+
+  const handleLeave = useCallback(() => {
+    if (blurTlRef.current) {
+      blurTlRef.current.kill()
+      blurTlRef.current = null
+    }
+    if (cardRef.current) {
+      gsap.to(cardRef.current, {
+        x: 0,
+        y: 0,
+        duration: 0.65,
+        ease: 'power3.out',
+        overwrite: 'auto',
+      })
+    }
+    if (stageRef.current) {
+      gsap.killTweensOf(stageRef.current, 'filter')
+      stageRef.current.style.removeProperty('filter')
+      gsap.set(stageRef.current, { clearProps: 'filter' })
+      gsap.to(stageRef.current, {
+        scale: 1.04,
+        duration: 0.65,
+        ease: 'power3.out',
+        overwrite: 'auto',
+      })
+    }
+    if (backRef.current) {
+      gsap.to(backRef.current, {
+        x: 0,
+        y: 0,
+        z: 0,
+        rotateX: 0,
+        rotateY: 0,
+        opacity: 0,
+        duration: 0.65,
+        ease: 'power3.out',
+        overwrite: 'auto',
+      })
+    }
+    if (frontRef.current) {
+      gsap.to(frontRef.current, {
+        x: 0,
+        y: 0,
+        z: 0,
+        rotateX: 0,
+        rotateY: 0,
+        boxShadow: '0px 0px 0px rgba(0, 0, 0, 0)',
+        duration: 0.65,
+        ease: 'power3.out',
+        overwrite: 'auto',
+        onComplete: () => {
+          if (!frontRef.current) return
+          frontRef.current.style.removeProperty('box-shadow')
+          gsap.set(frontRef.current, { clearProps: 'boxShadow' })
+        },
+      })
+    }
+    if (glowRef.current) {
+      gsap.to(glowRef.current, {
+        opacity: 0,
+        duration: 0.45,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      })
+    }
+    if (rimRef.current) {
+      gsap.to(rimRef.current, {
+        opacity: 0,
+        duration: 0.45,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      })
+    }
+  }, [])
+
+  return (
+    <div className="work__media-scroll">
+      <a
+        ref={cardRef}
+        className="work__media"
+        href={item.url}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`${item.title} on Behance`}
+        onPointerEnter={handleEnter}
+        onPointerMove={handleMove}
+        onPointerLeave={handleLeave}
+      >
+        <div ref={stageRef} className="work__media-stage">
+          <div ref={backRef} className="work__media-back" aria-hidden>
+            <img src={item.image} alt="" width={808} height={632} loading="lazy" decoding="async" />
+          </div>
+          <div ref={frontRef} className="work__media-front">
+            <img
+              src={item.fgImage ?? item.image}
+              alt={item.title}
+              width={808}
+              height={632}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div ref={glowRef} className="work__media-glow" aria-hidden />
+          <div ref={rimRef} className="work__media-rim" aria-hidden />
+        </div>
+      </a>
+    </div>
+  )
+}
+
 export function Work() {
   const rootRef = useRef<HTMLElement>(null)
 
@@ -71,7 +316,7 @@ export function Work() {
       const explore = root.querySelector('.work__explore')
       if (explore) {
         gsap
-          .timeline({ scrollTrigger: { trigger: root, start: 'top 40%' } })
+          .timeline({ scrollTrigger: { trigger: root, start: 'top 60%' } })
           .from(explore.children, {
             y: 40,
             opacity: 0,
@@ -99,57 +344,45 @@ export function Work() {
           .timeline({
             scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
           })
-          .fromTo(koi, { rotate: -10, x: -12, y: -30 }, { rotate: 8, x: 14, y: 0, ease: 'sine.inOut' })
-          .to(koi, { rotate: -6, x: -8, y: 30, ease: 'sine.inOut' })
+          .fromTo(koi, { rotate: -10, x: -12, y: -24 }, { rotate: 8, x: 14, y: 0, ease: 'sine.inOut' })
+          .to(koi, { rotate: -6, x: -8, y: 24, ease: 'sine.inOut' })
       }
 
       root.querySelectorAll<HTMLElement>('.work__item').forEach((item) => {
-        const media = item.querySelector('.work__media')
-        const image = item.querySelector('.work__media img')
+        const mediaScroll = item.querySelector('.work__media-scroll')
         const top = item.querySelectorAll('.work__copy-top > *')
         const bottom = item.querySelector('.work__copy-bottom')
 
         gsap
           .timeline({
-            scrollTrigger: { trigger: item, start: 'top 98%', end: 'top 45%', scrub: 0.8 },
+            scrollTrigger: { trigger: item, start: 'top 96%', end: 'top 48%', scrub: 0.7 },
           })
           .fromTo(item, { '--line': 0 }, { '--line': 1, ease: 'none' }, 0)
           .fromTo(
-            media,
-            { clipPath: 'inset(16% 12% 16% 0% round 18px)' },
-            { clipPath: 'inset(0% 0% 0% 0% round 6px)', ease: 'power2.out' },
+            mediaScroll,
+            { y: 44, scale: 0.95, opacity: 0.25 },
+            { y: 0, scale: 1, opacity: 1, ease: 'power2.out' },
             0,
           )
-          .fromTo(image, { scale: 1.3 }, { scale: 1, ease: 'power2.out' }, 0)
           .fromTo(
             top,
-            { y: 70, opacity: 0 },
+            { y: 60, opacity: 0 },
             { y: 0, opacity: 1, stagger: 0.12, ease: 'power2.out' },
-            0.1,
+            0.08,
           )
 
         if (bottom) {
           gsap.fromTo(
             bottom,
-            { y: 90, opacity: 0 },
+            { y: 80, opacity: 0 },
             {
               y: 0,
               opacity: 1,
               ease: 'none',
-              scrollTrigger: { trigger: item, start: 'top 80%', end: 'top 25%', scrub: 0.8 },
+              scrollTrigger: { trigger: item, start: 'top 82%', end: 'top 28%', scrub: 0.7 },
             },
           )
         }
-
-        gsap.fromTo(
-          image,
-          { yPercent: -7 },
-          {
-            yPercent: 7,
-            ease: 'none',
-            scrollTrigger: { trigger: item, start: 'top bottom', end: 'bottom top', scrub: true },
-          },
-        )
       })
     })
 
@@ -159,16 +392,16 @@ export function Work() {
   return (
     <section className="work" id="work" ref={rootRef}>
       <aside className="work__aside">
-        <h2 className="work__heading">
-          <span className="work__heading-line">
-            <span>Selected</span>
-          </span>
-          <span className="work__heading-line work__heading-accent">
-            <span>work</span>
-          </span>
-        </h2>
-
         <div className="work__sticky">
+          <h2 className="work__heading">
+            <span className="work__heading-line">
+              <span>Selected</span>
+            </span>
+            <span className="work__heading-line work__heading-accent">
+              <span>work</span>
+            </span>
+          </h2>
+
           <img className="work__koi" src={KOI_SRC} alt="" width={224} height={300} />
 
           <div className="work__explore">
@@ -198,15 +431,7 @@ export function Work() {
       <ol className="work__list">
         {work.map((item) => (
           <li className="work__item" key={item.id}>
-            <a
-              className="work__media"
-              href={item.url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${item.title} on Behance`}
-            >
-              <img src={item.image} alt={item.title} width={808} height={632} loading="lazy" />
-            </a>
+            <WorkMedia item={item} />
 
             <div className="work__copy">
               <div className="work__copy-top">
