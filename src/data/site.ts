@@ -30,7 +30,7 @@ export const site = {
     'Discover, define, design, validate, ship. A focused loop that keeps complexity in check and decisions sharp.',
   nav: [
     { id: 'about', label: 'About' },
-    { id: 'work', label: 'Work', href: 'https://shariaroni.com/ui-ux/' },
+    { id: 'work', label: 'Work' },
     { id: 'services', label: 'Services' },
     { id: 'process', label: 'Process' },
   ] as ReadonlyArray<{ id: string; label: string; href?: string }>,
