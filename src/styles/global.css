@@ -3150,7 +3150,7 @@ html.is-wordmark-hover * {
     }
 
     .story__copy {
-        top: calc(var(--cy) + 13vw);
+        top: calc(var(--cy) + 14vw);
         width: 60vw;
     }
 
@@ -3453,7 +3453,8 @@ html.is-wordmark-hover * {
     grid-template-columns: 41.8vw minmax(0, 1fr);
     column-gap: 4.8vw;
     align-items: start;
-    padding: 1.7vw 1.5vw 1.7vw 1.66vw;
+    /* Top room keeps the fixed header clear of the first link at the page end. */
+    padding: max(1.7vw, 88px) 1.5vw 1.7vw 1.66vw;
     overflow: clip;
 }
 
@@ -3725,7 +3726,7 @@ html.is-wordmark-hover * {
     .footer__top {
         grid-template-columns: 1fr;
         row-gap: 40px;
-        padding: 24px 20px 24px;
+        padding: 96px 20px 24px;
     }
 
     .footer__nav,
