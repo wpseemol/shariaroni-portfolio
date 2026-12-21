@@ -62,7 +62,7 @@ function SocialTile({ link }: { link: FooterLink }) {
   return (
     <li>
       <a
-        className={`footer__tile${link.tiled ? ' footer__tile--own' : ''}${link.light ? ' footer__tile--light' : ''}`}
+        className={`footer__tile${link.tiled ? ' footer__tile--own' : ''}${link.invert ? ' footer__tile--invert' : ''}`}
         href={link.href}
         aria-label={link.label}
         {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}

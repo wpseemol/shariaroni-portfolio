@@ -13,8 +13,8 @@ export type FooterLink = {
   inline?: 'dribbble'
   /** The icon file already includes its own tile background. */
   tiled?: boolean
-  /** Dark glyph on a light tile (matches the reference). */
-  light?: boolean
+  /** Icon file is drawn dark, so it is inverted to sit on the dark tile. */
+  invert?: boolean
 }
 
 export const footer = {
@@ -26,7 +26,7 @@ export const footer = {
   ] as FooterLink[],
   socials: [
     { label: 'Telegram', href: '#', icon: img('imgi_68_74792.svg') },
-    { label: 'Instagram', href: site.socials.instagram, icon: img('imgi_70_e9dd9.svg'), light: true },
+    { label: 'Instagram', href: site.socials.instagram, icon: img('imgi_70_e9dd9.svg'), invert: true },
     { label: 'YouTube', href: '#', icon: img('imgi_71_159b0.svg') },
     { label: 'Facebook', href: '#', icon: img('imgi_72_4d42b.svg') },
     { label: 'LinkedIn', href: site.socials.linkedin, icon: img('imgi_73_5191b.svg') },
