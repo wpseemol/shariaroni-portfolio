@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { HERO_CYCLE_EVENT, HERO_CYCLE_MS } from '../data/heroCycle'
 
-/** Dark ink SVGs only — right-side hero cycle (no color fills). */
+/** Authentic Japanese sumi-e / line-art motifs for the right-side hero cycle. */
 const SIDE_ICONS = [
   '/images/ui/ink-mask.svg',
   '/images/ui/imgi_37_2a461.svg',
-  '/images/brands/imgi_47_bd79a.svg',
-  '/images/brands/imgi_56_ffa09.svg',
-  '/images/footer/imgi_70_e9dd9.svg',
+  '/images/showcase/imgi_62_75703.svg',
+  '/images/about/imgi_6_f700a.svg',
+  '/images/story/imgi_2_53a88.svg',
+  '/images/footer/imgi_80_8908a.svg',
 ] as const
 
 const FADE_MS = 0.55

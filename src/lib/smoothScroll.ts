@@ -5,46 +5,117 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 let lenis: Lenis | null = null
+const scrollLocks = new Set<string>()
 
 const easeInOutExpo = (t: number) =>
   t === 0 ? 0 : t === 1 ? 1 : t < 0.5 ? 2 ** (20 * t - 10) / 2 : (2 - 2 ** (-20 * t + 10)) / 2
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** Lenis drives the native window scroll, so ScrollTrigger and scroll listeners keep working. */
+function syncScrollLock() {
+  const locked = scrollLocks.size > 0
+  document.documentElement.classList.toggle('is-scroll-locked', locked)
+  if (locked) lenis?.stop()
+  else lenis?.start()
+}
+
+/**
+ * Lenis drives the native window scroll, synced with GSAP's ticker and ScrollTrigger.
+ * Matches Sakishiro's continuous lerp setup with ResizeObserver refresh so pinned
+ * sections (e.g. Story) never desync scroll bounds.
+ */
 export function initSmoothScroll() {
-  if (lenis || prefersReducedMotion()) return () => {}
+  if (lenis) return () => {}
 
   const instance = new Lenis({
-    duration: 1.15,
-    easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+    autoRaf: false,
+    lerp: prefersReducedMotion() ? 0.32 : 0.12,
+    wheelMultiplier: 1,
+    touchMultiplier: 1.2,
     smoothWheel: true,
-    wheelMultiplier: 0.9,
-    touchMultiplier: 1.4,
+    anchors: false,
+    respectReducedMotion: false,
   })
   lenis = instance
-  if (document.documentElement.classList.contains('is-scroll-locked')) instance.stop()
+  syncScrollLock()
 
-  instance.on('scroll', ScrollTrigger.update)
-  const tick = (time: number) => instance.raf(time * 1000)
+  let lastPointer: { x: number; y: number } | null = null
+  let hoverRaf = 0
+  let lastHoverAt = 0
+
+  const onPointerMove = (e: PointerEvent) => {
+    if (e.pointerType === 'touch') return
+    lastPointer = { x: e.clientX, y: e.clientY }
+  }
+
+  const dispatchHoverOnScroll = () => {
+    if (!lastPointer || hoverRaf) return
+    const now = performance.now()
+    if (now - lastHoverAt < 48) return
+    hoverRaf = requestAnimationFrame(() => {
+      hoverRaf = 0
+      lastHoverAt = performance.now()
+      if (!lastPointer) return
+      const target = document.elementFromPoint(lastPointer.x, lastPointer.y)
+      if (!target) return
+      target.dispatchEvent(
+        new PointerEvent('pointermove', {
+          bubbles: true,
+          cancelable: false,
+          clientX: lastPointer.x,
+          clientY: lastPointer.y,
+          pointerType: 'mouse',
+        }),
+      )
+    })
+  }
+
+  instance.on('scroll', () => {
+    ScrollTrigger.update()
+    dispatchHoverOnScroll()
+  })
+
+  const tick = (time: number) => {
+    instance.raf(time * 1000)
+  }
   gsap.ticker.add(tick)
   gsap.ticker.lagSmoothing(0)
 
+  let refreshTimer = 0
+  const scheduleRefresh = () => {
+    window.clearTimeout(refreshTimer)
+    refreshTimer = window.setTimeout(() => {
+      instance.resize()
+      ScrollTrigger.refresh()
+    }, 120)
+  }
+
+  const resizeObserver = new ResizeObserver(scheduleRefresh)
+  const mainEl = document.querySelector('main')
+  if (mainEl) resizeObserver.observe(mainEl)
+  window.addEventListener('resize', scheduleRefresh, { passive: true })
+  window.addEventListener('pointermove', onPointerMove, { passive: true })
+
   return () => {
+    window.clearTimeout(refreshTimer)
+    if (hoverRaf) cancelAnimationFrame(hoverRaf)
+    resizeObserver.disconnect()
+    window.removeEventListener('resize', scheduleRefresh)
+    window.removeEventListener('pointermove', onPointerMove)
     gsap.ticker.remove(tick)
     instance.destroy()
     lenis = null
   }
 }
 
-export function stopScroll() {
-  lenis?.stop()
-  document.documentElement.classList.add('is-scroll-locked')
+export function lockScroll(id: string) {
+  scrollLocks.add(id)
+  syncScrollLock()
 }
 
-export function startScroll() {
-  lenis?.start()
-  document.documentElement.classList.remove('is-scroll-locked')
+export function unlockScroll(id: string) {
+  scrollLocks.delete(id)
+  syncScrollLock()
 }
 
 /** Animated scroll to a `#id`, element or pixel offset. */
@@ -58,7 +129,7 @@ export function scrollToTarget(target: string | HTMLElement | number) {
   if (el === null) return
 
   if (lenis) {
-    lenis.scrollTo(el, { duration: 1.6, easing: easeInOutExpo, force: true })
+    lenis.scrollTo(el, { duration: 1.5, easing: easeInOutExpo, force: true })
     return
   }
 

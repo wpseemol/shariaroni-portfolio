@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { markPreloaderSeen, setSiteReady, showPreloader } from '../lib/intro'
-import { startScroll, stopScroll } from '../lib/smoothScroll'
+import { lockScroll, unlockScroll } from '../lib/smoothScroll'
 
 const MIN_DURATION = 2.2
 const MAX_WAIT_MS = 7000
@@ -54,11 +54,16 @@ export function Preloader() {
 
   useEffect(() => {
     const root = rootRef.current
-    if (!visible || !root) return
+    if (!visible || !root) {
+      document.documentElement.classList.remove('is-preloading')
+      unlockScroll('preloader')
+      setSiteReady()
+      return
+    }
 
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
     window.scrollTo(0, 0)
-    stopScroll()
+    lockScroll('preloader')
 
     const state = { p: 0 }
     const lines = root.querySelectorAll<SVGPathElement>('.preloader__mask path')
@@ -80,16 +85,18 @@ export function Preloader() {
 
     let finished = false
     let cancelled = false
+    let exitTl: gsap.core.Timeline | null = null
+
     const finish = () => {
       if (finished || cancelled) return
       finished = true
       crawl.kill()
-      gsap
+      exitTl = gsap
         .timeline({
           onComplete: () => {
             markPreloaderSeen()
             document.documentElement.classList.remove('is-preloading')
-            startScroll()
+            unlockScroll('preloader')
             setVisible(false)
           },
         })
@@ -113,7 +120,9 @@ export function Preloader() {
       cancelled = true
       window.clearTimeout(timeout)
       crawl.kill()
+      exitTl?.kill()
       gsap.killTweensOf(state)
+      unlockScroll('preloader')
     }
   }, [visible])
 
