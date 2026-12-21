@@ -3655,14 +3655,22 @@ html.is-wordmark-hover * {
 
 .footer__brand {
     left: 1.66vw;
-    font-size: 1.22vw;
-    font-weight: 500;
-    letter-spacing: 0.22em;
+    align-items: center;
+    font-size: 1.46vw;
+    font-weight: 700;
+    letter-spacing: -0.04em;
 }
 
-.footer__brand i {
-    font-style: normal;
-    color: var(--accent);
+.footer__brand-mark {
+    display: inline-flex;
+    align-items: flex-end;
+}
+
+/* Same mark as the header logo, sized in em so it scales with the text */
+.footer__brand .site-header__logo-dot {
+    width: 0.357em;
+    height: 0.357em;
+    margin: 0 0 0.107em 0.036em;
 }
 
 .footer__quote {
@@ -3758,7 +3766,7 @@ html.is-wordmark-hover * {
 
     .footer__brand {
         left: 20px;
-        font-size: 14px;
+        font-size: 20px;
     }
 
     .footer__quote {

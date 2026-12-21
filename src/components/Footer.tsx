@@ -177,8 +177,10 @@ export function Footer() {
           aria-hidden
         />
         <span className="footer__brand">
-          <span className="footer__brand-text">{footer.video.brand}</span>
-          <i>.</i>
+          <span className="footer__brand-mark">
+            <span className="footer__brand-text">{footer.video.brand}</span>
+            <span className="site-header__logo-dot" aria-hidden />
+          </span>
         </span>
         <span className="footer__quote">{footer.video.quote}</span>
       </div>
