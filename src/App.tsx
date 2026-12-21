@@ -5,6 +5,7 @@ import { Services } from './components/Services'
 import { Work } from './components/Work'
 import { Brands } from './components/Brands'
 import { ServicesShowcase } from './components/ServicesShowcase'
+import { Faq } from './components/Faq'
 import { ScrollGlass } from './components/ScrollGlass'
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <Work />
         <Brands />
         <ServicesShowcase />
+        <Faq />
       </main>
     </>
   )
