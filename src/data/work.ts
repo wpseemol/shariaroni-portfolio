@@ -16,7 +16,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '249449993',
     title: 'VidSaver — Instagram video downloader app',
-    image: '/work/249449993.jpg',
+    image: '/images/work/249449993.jpg',
     url: behance('249449993', 'Instagram-Video-Downloader-Mobile-App-UIUX-Design'),
     tags: ['UX/UI', 'Mobile app'],
     summary:
@@ -28,7 +28,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '235345257',
     title: 'Task management mobile app',
-    image: '/work/235345257.jpg',
+    image: '/images/work/235345257.jpg',
     url: behance('235345257', 'Task-Management-Mobile-App-UIUX-Design'),
     tags: ['UX/UI', 'Mobile app', 'Productivity'],
     summary:
@@ -40,7 +40,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '235343045',
     title: 'Task management software',
-    image: '/work/235343045.jpg',
+    image: '/images/work/235343045.jpg',
     url: behance('235343045', 'Task-Management-Software-Responsive-UIUX-Design'),
     tags: ['UX/UI', 'SaaS', 'Responsive'],
     summary:
@@ -52,7 +52,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '230877289',
     title: 'Job finder mobile app',
-    image: '/work/230877289.jpg',
+    image: '/images/work/230877289.jpg',
     url: behance('230877289', 'Job-Finder-Mobile-App-UIUX-Design'),
     tags: ['UX/UI', 'Mobile app'],
     summary:
@@ -64,7 +64,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '230793259',
     title: 'Employee time & shift management software',
-    image: '/work/230793259.jpg',
+    image: '/images/work/230793259.jpg',
     url: behance('230793259', 'Employee-Time-Shift-Management-Software-UIUX-Design'),
     tags: ['UX/UI', 'SaaS', 'Dashboard'],
     summary:
@@ -76,7 +76,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '230668541',
     title: 'Warehouse product scanning device',
-    image: '/work/230668541.jpg',
+    image: '/images/work/230668541.jpg',
     url: behance('230668541', 'Warehouse-Product-Scanning-Device-UIUX-Design'),
     tags: ['UX/UI', 'Device UI'],
     summary:
@@ -88,7 +88,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '230617287',
     title: 'Mobile repair service website',
-    image: '/work/230617287.jpg',
+    image: '/images/work/230617287.jpg',
     url: behance('230617287', 'Mobile-Repair-Service-Websites-UIUX-Design'),
     tags: ['UX/UI', 'Web design'],
     summary:
@@ -100,7 +100,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '230189167',
     title: 'Mobile accessories e-commerce website',
-    image: '/work/230189167.jpg',
+    image: '/images/work/230189167.jpg',
     url: behance('230189167', 'Mobile-Accessories-E-Commerce-Websites-UIUX-Design'),
     tags: ['UX/UI', 'E-commerce'],
     summary:
@@ -112,7 +112,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '216512561',
     title: 'Employee time management system',
-    image: '/work/216512561.jpg',
+    image: '/images/work/216512561.jpg',
     url: behance('216512561', 'Employee-Time-Management-System-UIUX-Design'),
     tags: ['UX/UI', 'SaaS'],
     summary:
@@ -124,7 +124,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '216506775',
     title: 'Interactive cash register for tablet',
-    image: '/work/216506775.jpg',
+    image: '/images/work/216506775.jpg',
     url: behance('216506775', 'Interactive-Cash-Register-UIUX-Design-for-Tablet'),
     tags: ['UX/UI', 'POS', 'Tablet'],
     summary:
@@ -136,7 +136,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '216494343',
     title: 'Modern cash register prototype',
-    image: '/work/216494343.png',
+    image: '/images/work/216494343.png',
     url: behance('216494343', 'Modern-Cash-Register-UIUX-Design-Prototype'),
     tags: ['UX/UI', 'POS', 'Prototype'],
     summary:
@@ -148,7 +148,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '216491567',
     title: 'Retail Market e-commerce website',
-    image: '/work/216491567.jpg',
+    image: '/images/work/216491567.jpg',
     url: behance('216491567', 'Responsive-E-Commerce-Website-UIUX-Design'),
     tags: ['UX/UI', 'E-commerce', 'Responsive'],
     summary:
@@ -160,7 +160,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '216487915',
     title: 'Melano Coffee self-ordering kiosk',
-    image: '/work/216487915.jpg',
+    image: '/images/work/216487915.jpg',
     url: behance('216487915', 'Melano-Coffee-Self-Ordering-Kiosk-UIUX-Design'),
     tags: ['UX/UI', 'Kiosk', 'Branding'],
     summary:
@@ -172,7 +172,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '216484921',
     title: 'Smart KDS — kitchen display system',
-    image: '/work/216484921.jpg',
+    image: '/images/work/216484921.jpg',
     url: behance('216484921', 'Smart-KDS-Kitchen-Display-System-for-Restaurants'),
     tags: ['UX/UI', 'Restaurant', 'SaaS'],
     summary:
@@ -184,7 +184,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '216422007',
     title: 'Melano Coffee ordering app',
-    image: '/work/216422007.png',
+    image: '/images/work/216422007.png',
     url: behance('216422007', 'Interactive-UIUX-Design-for-a-Coffee-Ordering-App'),
     tags: ['UX/UI', 'Mobile app'],
     summary:
@@ -196,7 +196,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '216111265',
     title: 'Phone Tech BD — IT company website',
-    image: '/work/216111265.png',
+    image: '/images/work/216111265.png',
     url: behance('216111265', 'UIUX-Design-for-an-IT-Software-Company-Website'),
     tags: ['UX/UI', 'Web design', 'Corporate'],
     summary:
@@ -208,7 +208,7 @@ export const work: readonly WorkItem[] = [
   {
     id: '216110469',
     title: 'User-centred coffee ordering app',
-    image: '/work/216110469.png',
+    image: '/images/work/216110469.png',
     url: behance('216110469', 'User-Centered-UIUX-Design-for-a-Coffee-Ordering-App'),
     tags: ['UX/UI', 'Mobile app', 'Research'],
     summary:

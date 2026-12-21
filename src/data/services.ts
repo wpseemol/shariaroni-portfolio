@@ -2,22 +2,22 @@ export const services = [
   {
     title: 'Product Design',
     body: 'Interfaces, systems, user experience',
-    icon: '/shariaroni_images/imgi_32_e618e.svg',
+    icon: '/images/services/imgi_32_e618e.svg',
   },
   {
     title: 'Visual Identity',
     body: 'Brands, graphics, creative direction',
-    icon: '/shariaroni_images/imgi_33_1295c.svg',
+    icon: '/images/services/imgi_33_1295c.svg',
   },
   {
     title: 'UX Research',
     body: 'User flows, structure, problem solving',
-    icon: '/shariaroni_images/imgi_34_f7f90.svg',
+    icon: '/images/services/imgi_34_f7f90.svg',
   },
   {
     title: 'Creative Solutions',
     body: 'Ideas, concepts, digital experiences',
-    icon: '/shariaroni_images/imgi_35_7fa02.svg',
+    icon: '/images/services/imgi_35_7fa02.svg',
   },
 ] as const
 

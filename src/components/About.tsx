@@ -5,25 +5,25 @@ import { site } from '../data/site'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const PROFILE_SRC = '/shariaroni_images/profile-shariar.webp'
-const KATANA_SRC = '/shariaroni_images/imgi_6_f700a.svg'
+const PROFILE_SRC = '/images/about/profile-shariar.webp'
+const KATANA_SRC = '/images/about/imgi_6_f700a.svg'
 
 const STACK_ICONS = [
-  { src: '/shariaroni_images/imgi_7_22388.svg', label: 'Adobe' },
-  { src: '/shariaroni_images/imgi_8_41400.svg', label: 'Photoshop' },
-  { src: '/shariaroni_images/imgi_9_7aa74.svg', label: 'Illustrator' },
-  { src: '/shariaroni_images/imgi_10_7475b.svg', label: 'After Effects' },
-  { src: '/shariaroni_images/imgi_11_6080a.svg', label: 'Premiere' },
-  { src: '/shariaroni_images/imgi_12_c803e.svg', label: 'Figma' },
-  { src: '/shariaroni_images/imgi_13_9514a.svg', label: 'Blender' },
-  { src: '/shariaroni_images/imgi_14_11f57.svg', label: 'Notion' },
-  { src: '/shariaroni_images/imgi_15_ef49f.svg', label: 'Framer' },
-  { src: '/shariaroni_images/imgi_16_5d803.svg', label: 'Webflow' },
-  { src: '/shariaroni_images/imgi_17_1e694.svg', label: 'Spline' },
-  { src: '/shariaroni_images/imgi_18_30f55.svg', label: 'Midjourney' },
-  { src: '/shariaroni_images/imgi_19_b0a93.svg', label: 'Cursor' },
-  { src: '/shariaroni_images/imgi_20_fe046.svg', label: 'VS Code' },
-  { src: '/shariaroni_images/imgi_21_502f1.svg', label: 'GitHub' },
+  { src: '/images/about/imgi_7_22388.svg', label: 'Adobe' },
+  { src: '/images/about/imgi_8_41400.svg', label: 'Photoshop' },
+  { src: '/images/about/imgi_9_7aa74.svg', label: 'Illustrator' },
+  { src: '/images/about/imgi_10_7475b.svg', label: 'After Effects' },
+  { src: '/images/about/imgi_11_6080a.svg', label: 'Premiere' },
+  { src: '/images/about/imgi_12_c803e.svg', label: 'Figma' },
+  { src: '/images/about/imgi_13_9514a.svg', label: 'Blender' },
+  { src: '/images/about/imgi_14_11f57.svg', label: 'Notion' },
+  { src: '/images/about/imgi_15_ef49f.svg', label: 'Framer' },
+  { src: '/images/about/imgi_16_5d803.svg', label: 'Webflow' },
+  { src: '/images/about/imgi_17_1e694.svg', label: 'Spline' },
+  { src: '/images/about/imgi_18_30f55.svg', label: 'Midjourney' },
+  { src: '/images/about/imgi_19_b0a93.svg', label: 'Cursor' },
+  { src: '/images/about/imgi_20_fe046.svg', label: 'VS Code' },
+  { src: '/images/about/imgi_21_502f1.svg', label: 'GitHub' },
 ] as const
 
 function BioCopy() {

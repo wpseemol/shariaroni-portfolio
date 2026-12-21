@@ -25,7 +25,7 @@ logs/
 .vite/
 
 # All images (kept locally, not committed)
-public/shariaroni_images/
+public/images/
 public/**/*.png
 public/**/*.jpg
 public/**/*.jpeg

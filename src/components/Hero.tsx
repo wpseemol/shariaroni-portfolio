@@ -48,7 +48,7 @@ export function Hero() {
     <section className="hero" id="hero" ref={rootRef}>
       <div className="hero__stage">
         <div className="hero__art" aria-hidden>
-          <img src="/shariaroni_images/art-geijutsu.svg" alt="" />
+          <img src="/images/ui/art-geijutsu.svg" alt="" />
         </div>
 
         <HannyaMask />

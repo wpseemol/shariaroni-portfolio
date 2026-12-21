@@ -1,6 +1,6 @@
 export const faq = {
   heading: ['Good', 'to know'],
-  photo: '/shariaroni_images/faq-shariar-oni.webp',
+  photo: '/images/faq/faq-shariar-oni.webp',
   cta: {
     text: ['Think we could create', 'something great together?'],
     label: 'Contact with Shariar',

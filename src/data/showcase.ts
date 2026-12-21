@@ -1,11 +1,11 @@
-const img = (file: string) => `/shariaroni_images/${encodeURIComponent(file)}`
+const img = (file: string) => `/images/${file.split('/').map(encodeURIComponent).join('/')}`
 
 /** Hover list on the left + poster that swaps for each service. */
 export const showcaseServices = [
-  { title: 'UX/UI design', poster: img('imgi_61_hover text 1.png') },
-  { title: 'Graphic design', poster: img('imgi_46_bcc79.png') },
-  { title: 'Web design', poster: img('imgi_44_f294a.png') },
-  { title: 'No-Code Dev', poster: img('imgi_43_d5330.png') },
+  { title: 'UX/UI design', poster: img('showcase/imgi_61_hover text 1.png') },
+  { title: 'Graphic design', poster: img('showcase/imgi_46_bcc79.png') },
+  { title: 'Web design', poster: img('showcase/imgi_44_f294a.png') },
+  { title: 'No-Code Dev', poster: img('showcase/imgi_43_d5330.png') },
 ] as const
 
 export const howIWork = {
@@ -16,24 +16,24 @@ export const howIWork = {
     {
       title: 'Discover',
       body: 'We discuss your goals, audience, and project needs to define the right direction.',
-      icon: img('imgi_63_d5096.svg'),
+      icon: img('showcase/imgi_63_d5096.svg'),
     },
     {
       title: 'Define',
       body: 'I analyze information, explore ideas, and define the project’s structure and visual direction.',
-      icon: img('imgi_64_e15b0.svg'),
+      icon: img('showcase/imgi_64_e15b0.svg'),
     },
     {
       title: 'Design',
       body: 'I create modern designs that balance aesthetics and functionality.',
-      icon: img('imgi_65_ecaa7.svg'),
+      icon: img('showcase/imgi_65_ecaa7.svg'),
     },
     {
       title: 'Deliver',
       body: 'I prepare final files, deliver assets, and support the project launch.',
-      icon: img('imgi_66_24bde.svg'),
+      icon: img('showcase/imgi_66_24bde.svg'),
     },
   ],
 } as const
 
-export const showcaseRaven = img('imgi_62_75703.svg')
+export const showcaseRaven = img('showcase/imgi_62_75703.svg')

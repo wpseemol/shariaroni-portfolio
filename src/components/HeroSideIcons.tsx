@@ -4,11 +4,11 @@ import { HERO_CYCLE_EVENT, HERO_CYCLE_MS } from '../data/heroCycle'
 
 /** Dark ink SVGs only — right-side hero cycle (no color fills). */
 const SIDE_ICONS = [
-  '/shariaroni_images/ink-mask.svg',
-  '/shariaroni_images/imgi_37_2a461.svg',
-  '/shariaroni_images/imgi_47_bd79a.svg',
-  '/shariaroni_images/imgi_56_ffa09.svg',
-  '/shariaroni_images/imgi_70_e9dd9.svg',
+  '/images/ui/ink-mask.svg',
+  '/images/ui/imgi_37_2a461.svg',
+  '/images/brands/imgi_47_bd79a.svg',
+  '/images/brands/imgi_56_ffa09.svg',
+  '/images/footer/imgi_70_e9dd9.svg',
 ] as const
 
 const FADE_MS = 0.55

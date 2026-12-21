@@ -7,13 +7,13 @@ import { work, type WorkItem } from '../data/work'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const KOI_SRC = '/shariaroni_images/imgi_37_2a461.svg'
+const KOI_SRC = '/images/ui/imgi_37_2a461.svg'
 
 const SOCIAL_ICONS: ReadonlyArray<{ label: string; href: string; icon: ReactNode }> = [
   {
     label: 'Behance',
     href: site.socials.behance,
-    icon: <img src="/shariaroni_images/imgi_38_eb258.svg" alt="" />,
+    icon: <img src="/images/ui/imgi_38_eb258.svg" alt="" />,
   },
   {
     label: 'LinkedIn',

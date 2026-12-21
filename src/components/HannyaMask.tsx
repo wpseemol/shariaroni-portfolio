@@ -96,7 +96,7 @@ function MaskFallback({ pointer }: { pointer: MutableRefObject<PointerTarget> })
     <img
       ref={imgRef}
       className="hero__mask-fallback"
-      src="/shariaroni_images/imgi_36_dc22a.png"
+      src="/images/ui/imgi_36_dc22a.png"
       alt="Oni mask"
       draggable={false}
     />

@@ -281,7 +281,7 @@ export function Header() {
         <div className="mobile-menu__static" aria-hidden />
         <div className="mobile-menu__static mobile-menu__static--scan" aria-hidden />
         <div className="mobile-menu__art" aria-hidden>
-          <img src="/shariaroni_images/art-geijutsu.svg" alt="" />
+          <img src="/images/ui/art-geijutsu.svg" alt="" />
         </div>
       </div>
     </>
