@@ -2965,6 +2965,223 @@ html.is-wordmark-hover * {
     }
 }
 
+/* Everything starts with a story — pinned scroll scene (offsets from the 1024px reference frames) */
+.story {
+    --cy: calc(50% + 0.3vw);
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: #080807;
+    color: #e8e8e3;
+    font-family: var(--font);
+}
+
+.story__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 0%;
+    user-select: none;
+    pointer-events: none;
+}
+
+.story__shade {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.story__teapot {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--cy) - 20.6vw);
+    width: auto;
+    height: 9.3vw;
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+}
+
+.story__media {
+    position: absolute;
+    left: 50%;
+    top: var(--cy);
+    width: 1.75vw;
+    height: 1.95vw;
+    transform: translate(-50%, -50%);
+    border-radius: 0.4vw;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.story__frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    visibility: hidden;
+    user-select: none;
+}
+
+.story__frame.is-active {
+    visibility: visible;
+}
+
+.story__title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--cy);
+    transform: translateY(-50%);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: pre;
+    font-size: 5.6vw;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #e8e8e3;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.story__part {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.story__char {
+    display: inline-block;
+    opacity: 0;
+    will-change: opacity;
+}
+
+.story__char--accent {
+    color: var(--accent);
+}
+
+.story__gap {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 12.7vw;
+}
+
+.story__copy {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--cy) + 10.7vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40vw;
+    transform: translateX(-50%);
+    opacity: 0;
+    z-index: 3;
+}
+
+.story__body {
+    margin: 0;
+    max-width: 39vw;
+    font-size: 1.29vw;
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: #e8e8e3;
+}
+
+.story__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9vw;
+    height: 3.7vw;
+    margin-top: 1.85vw;
+    padding-left: 0.8vw;
+    border-radius: 0.6vw;
+    background: #e8e8e3;
+    color: #080807;
+    overflow: hidden;
+    cursor: var(--cursor-hover);
+}
+
+.story__btn-label {
+    font-size: 2.2vw;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+}
+
+.story__btn-icon {
+    display: grid;
+    place-items: center;
+    width: 2.55vw;
+    height: 2.55vw;
+    margin-right: 0.55vw;
+    border-radius: 0.3vw;
+    background: var(--accent);
+    color: #e8e8e3;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.story__btn-icon svg {
+    width: 70%;
+    height: 70%;
+}
+
+.story__btn:hover .story__btn-icon {
+    transform: rotate(45deg);
+}
+
+@media (max-width: 720px) {
+    .story__teapot {
+        top: calc(var(--cy) - 44vw);
+        height: 22vw;
+    }
+
+    .story__copy {
+        top: calc(var(--cy) + 22vw);
+        width: 88vw;
+    }
+
+    .story__body {
+        max-width: 88vw;
+        font-size: 14px;
+        line-height: 1.25;
+    }
+
+    .story__btn {
+        height: 44px;
+        margin-top: 20px;
+        padding-left: 14px;
+        gap: 12px;
+        border-radius: 8px;
+    }
+
+    .story__btn-label {
+        font-size: 18px;
+    }
+
+    .story__btn-icon {
+        width: 32px;
+        height: 32px;
+        margin-right: 6px;
+        border-radius: 4px;
+    }
+}
+
 /* Brands I've worked with */
 .brands {
     --brands-cols: 5;
