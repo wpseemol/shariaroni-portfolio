@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { site } from '../data/site'
 import { RollText } from './RollText'
+import { startScroll, stopScroll } from '../lib/smoothScroll'
 
 function LangIcon() {
   return (
@@ -63,9 +64,12 @@ export function Header() {
   useEffect(() => {
     document.documentElement.classList.toggle('is-menu-open', menuOpen)
     document.body.style.overflow = menuOpen ? 'hidden' : ''
+    if (menuOpen) stopScroll()
+    else startScroll()
     return () => {
       document.documentElement.classList.remove('is-menu-open')
       document.body.style.overflow = ''
+      startScroll()
     }
   }, [menuOpen])
 

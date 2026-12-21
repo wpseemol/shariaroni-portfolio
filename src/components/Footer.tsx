@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { footer, type FooterLink } from '../data/footer'
 import { RollText } from './RollText'
+import { scrollToTarget } from '../lib/smoothScroll'
 
 function DownloadIcon() {
   return (
@@ -156,7 +157,7 @@ export function Footer() {
           <button
             type="button"
             className="footer__top-btn"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => scrollToTarget(0)}
           >
             {footer.backToTop} <span aria-hidden>↑</span>
           </button>

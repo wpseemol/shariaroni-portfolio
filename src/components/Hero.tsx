@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { site } from '../data/site'
+import { onSiteReady } from '../lib/intro'
 import { HannyaMask } from './HannyaMask'
 import { HeroSideIcons } from './HeroSideIcons'
 import { Wordmark } from './Wordmark'
@@ -13,6 +14,7 @@ export function Hero() {
     if (!root) return
 
     root.setAttribute('data-intro-animating', 'true')
+    let offReady = () => {}
 
     const ctx = gsap.context(() => {
       const lines = root.querySelectorAll('.hero__headline-line span')
@@ -28,6 +30,7 @@ export function Hero() {
       if (wordmark) gsap.set(wordmark, { opacity: 1 })
 
       const tl = gsap.timeline({
+        paused: true,
         defaults: { ease: 'power3.out' },
         onComplete: () => root.removeAttribute('data-intro-animating'),
       })
@@ -36,9 +39,12 @@ export function Hero() {
         .to(subtitle, { opacity: 1, y: 0, duration: 0.8 }, 0.55)
         .to(side, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 }, 0.45)
         .to(wordmarkLetters, { opacity: 1, y: 0, duration: 0.7, stagger: 0.04 }, 0.55)
+
+      offReady = onSiteReady(() => tl.play())
     }, root)
 
     return () => {
+      offReady()
       root.removeAttribute('data-intro-animating')
       ctx.revert()
     }

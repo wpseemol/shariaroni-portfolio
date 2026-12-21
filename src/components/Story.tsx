@@ -58,11 +58,19 @@ export function Story() {
     if (!media || !gap || !teapot || !copy || !shade || !title || !leftPart || !rightPart) return
 
     let currentFrame = -1
+    let lastP = 0
+    // Smaller screens enlarge the centre image via the --story-img-scale CSS variable.
+    let imgScale = 1
+    const readScale = () => {
+      imgScale = Number.parseFloat(getComputedStyle(root).getPropertyValue('--story-img-scale')) || 1
+    }
+    readScale()
 
     const render = (p: number) => {
+      lastP = p
       const grow = seg(p, 0, 0.85)
-      media.style.width = `${lerp(IMG_W[0], IMG_W[1], grow)}vw`
-      media.style.height = `${lerp(IMG_H[0], IMG_H[1], grow)}vw`
+      media.style.width = `${lerp(IMG_W[0], IMG_W[1], grow) * imgScale}vw`
+      media.style.height = `${lerp(IMG_H[0], IMG_H[1], grow) * imgScale}vw`
       gap.style.width = `${lerp(GAP[0], GAP[1], grow)}vw`
 
       // Keep the gap (where letters emerge) on the image centre, easing to a centred headline as it closes.
@@ -115,7 +123,16 @@ export function Story() {
       render(1)
     })
 
-    return () => mm.revert()
+    const onResize = () => {
+      readScale()
+      render(lastP)
+    }
+    window.addEventListener('resize', onResize)
+
+    return () => {
+      window.removeEventListener('resize', onResize)
+      mm.revert()
+    }
   }, [])
 
   const renderChars = (text: string, side: 'left' | 'right') =>

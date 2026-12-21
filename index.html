@@ -15,6 +15,12 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        if (sessionStorage.getItem('shariaroni:preloader-seen') !== '1')
+          document.documentElement.classList.add('is-preloading')
+      } catch (e) {}
+    </script>
     <title>Shariar Oni — Senior UI/UX Designer</title>
   </head>
   <body>

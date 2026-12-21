@@ -2964,6 +2964,7 @@ html.is-wordmark-hover * {
 /* Everything starts with a story — pinned scroll scene (offsets from the 1024px reference frames) */
 .story {
     --cy: calc(50% + 0.3vw);
+    --story-img-scale: 1;
     position: relative;
     height: 100vh;
     height: 100svh;
@@ -3137,9 +3138,50 @@ html.is-wordmark-hover * {
     height: 70%;
 }
 
+@media (min-width: 721px) and (max-width: 1100px) {
+    .story {
+        --story-img-scale: 1.35;
+    }
+
+    .story__teapot {
+        top: calc(var(--cy) - 26vw);
+        width: 10.5vw;
+        height: 12.5vw;
+    }
+
+    .story__copy {
+        top: calc(var(--cy) + 13vw);
+        width: 60vw;
+    }
+
+    .story__body {
+        max-width: 56vw;
+        font-size: max(15px, 1.9vw);
+        line-height: 1.2;
+    }
+
+    .story__btn {
+        height: max(44px, 5vw);
+    }
+
+    .story__btn-label {
+        font-size: max(18px, 3vw);
+    }
+
+    .story__btn-icon {
+        width: max(32px, 3.6vw);
+        height: max(32px, 3.6vw);
+    }
+}
+
 @media (max-width: 720px) {
+    .story {
+        --story-img-scale: 2.1;
+    }
+
     .story__teapot {
         top: calc(var(--cy) - 44vw);
+        width: 18.5vw;
         height: 22vw;
     }
 
@@ -3764,6 +3806,12 @@ html.is-wordmark-hover * {
         height: max(40vw, 200px);
     }
 
+    /* The ink band sits in the lower half of the clip, so zoom in on it. */
+    .footer__video-media {
+        top: auto;
+        height: 210%;
+    }
+
     .footer__brand {
         left: 20px;
         font-size: 20px;
@@ -3780,5 +3828,118 @@ html.is-wordmark-hover * {
         max-width: 45vw;
         text-align: right;
         line-height: 1.25;
+    }
+}
+
+/* Smooth scroll (Lenis) */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped,
+html.is-scroll-locked {
+    overflow: clip;
+}
+
+html.is-preloading body {
+    background: #0a0a09;
+}
+
+/* First-visit preloader (once per tab) */
+.preloader {
+    --p: 0;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    background: #0a0a09;
+    color: #e8e8e3;
+    font-family: var(--font);
+    clip-path: inset(0% 0% 0% 0%);
+    cursor: progress;
+}
+
+.preloader__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.preloader__mask {
+    height: clamp(64px, 6.6vw, 140px);
+    width: auto;
+    overflow: visible;
+}
+
+.preloader__mask path {
+    stroke: #9a9a94;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.preloader__bar {
+    position: relative;
+    display: block;
+    width: clamp(84px, 8.2vw, 170px);
+    height: 1px;
+    margin-top: clamp(18px, 1.95vw, 40px);
+    background: #2a2a28;
+    overflow: hidden;
+}
+
+.preloader__bar span {
+    position: absolute;
+    inset: 0;
+    background: #e8e8e3;
+    transform: scaleX(var(--p));
+    transform-origin: left center;
+}
+
+.preloader__count {
+    display: inline-flex;
+    margin-top: clamp(8px, 0.8vw, 16px);
+    font-size: clamp(11px, 0.9vw, 18px);
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.preloader__digit {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+}
+
+.preloader__digit[hidden] {
+    display: none;
+}
+
+.preloader__digit-strip {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preloader__digit-strip span {
+    height: 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preloader__digit-strip {
+        transition: none;
     }
 }
