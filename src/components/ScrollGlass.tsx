@@ -36,8 +36,10 @@ export function ScrollGlass() {
     }
 
     const stopVelocity = onScrollVelocity((velocity) => {
-      const speed = Math.min(Math.abs(velocity) / 28, 1)
-      goTo(0.45 + speed * 0.55, false)
+      const speed = Math.abs(velocity)
+      // Lenis keeps easing by sub-pixel amounts long after the wheel stops; treat that tail as idle.
+      if (speed < 0.8) return
+      goTo(Math.min(1, 0.2 + speed / 22), false)
       window.clearTimeout(idleTimer)
       idleTimer = window.setTimeout(() => goTo(0, true), IDLE_MS)
     })
