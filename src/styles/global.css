@@ -2681,7 +2681,7 @@ html.is-wordmark-hover * {
 
 .faq__cta-text {
     margin: 1.27vw 0 0;
-    font-size: 1.32vw;
+    font-size: 1.35vw;
     font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.025em;
@@ -2697,7 +2697,7 @@ html.is-wordmark-hover * {
     align-items: center;
     gap: 0.55vw;
     height: 1.9vw;
-    margin-top: 1.37vw;
+    margin-top: 1.17vw;
     padding-left: 0.5vw;
     border-radius: 0.3vw;
     background: #e8e8e3;
@@ -2820,7 +2820,7 @@ html.is-wordmark-hover * {
 .faq__question {
     position: relative;
     z-index: 1;
-    font-size: 1.36vw;
+    font-size: 1.43vw;
     font-weight: 500;
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -2864,15 +2864,15 @@ html.is-wordmark-hover * {
 }
 
 .faq__panel-inner {
-    padding: 1.37vw 0 1.27vw;
+    padding: 1.37vw 0 1.17vw;
 }
 
 .faq__panel p {
     margin: 0;
-    max-width: 36vw;
-    font-size: 0.98vw;
+    max-width: 36.6vw;
+    font-size: 1.075vw;
     font-weight: 500;
-    line-height: 1.15;
+    line-height: 1.045;
     letter-spacing: -0.02em;
     color: #8a8a8a;
 }
