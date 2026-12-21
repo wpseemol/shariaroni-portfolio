@@ -3001,7 +3001,7 @@ html.is-wordmark-hover * {
     position: absolute;
     left: 50%;
     top: calc(var(--cy) - 20.6vw);
-    width: auto;
+    width: 7.8vw;
     height: 9.3vw;
     transform: translateX(-50%);
     opacity: 0;
@@ -3048,10 +3048,10 @@ html.is-wordmark-hover * {
     align-items: center;
     justify-content: center;
     white-space: pre;
-    font-size: 5.6vw;
+    font-size: 5.1vw;
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.042em;
     color: #e8e8e3;
     pointer-events: none;
     z-index: 3;
@@ -3093,10 +3093,10 @@ html.is-wordmark-hover * {
 
 .story__body {
     margin: 0;
-    max-width: 39vw;
-    font-size: 1.29vw;
+    max-width: 38.6vw;
+    font-size: 1.4vw;
     font-weight: 500;
-    line-height: 1.06;
+    line-height: 0.98;
     letter-spacing: -0.02em;
     text-align: center;
     color: #e8e8e3;
@@ -3117,7 +3117,7 @@ html.is-wordmark-hover * {
 }
 
 .story__btn-label {
-    font-size: 2.2vw;
+    font-size: 2.5vw;
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.03em;

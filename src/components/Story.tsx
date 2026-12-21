@@ -81,7 +81,7 @@ export function Story() {
       copy.style.filter = c >= 1 ? 'none' : `blur(${((1 - c) * 8).toFixed(2)}px)`
       copy.style.transform = `translate(-50%, ${((1 - c) * 1.2).toFixed(3)}vw)`
 
-      shade.style.opacity = String(lerp(0, 0.5, seg(p, 0, 0.7)))
+      shade.style.opacity = String(lerp(0, 0.42, seg(p, 0, 0.7)))
     }
 
     const mm = gsap.matchMedia(root)
