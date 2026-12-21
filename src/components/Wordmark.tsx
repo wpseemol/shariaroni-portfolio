@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
+import { animate } from 'motion'
 import { site } from '../data/site'
 import { HERO_CYCLE_EVENT } from '../data/heroCycle'
 import { WORDMARK_LETTERS, WORDMARK_VB, type WordmarkPath } from '../data/wordmarkLetters'
@@ -40,25 +40,35 @@ export function Wordmark() {
       typeof window !== 'undefined' &&
       window.matchMedia('(hover: none), (pointer: coarse)').matches
 
+    const running = new Map<Element, ReturnType<typeof animate>>()
+    const ease = [0.22, 1, 0.36, 1] as const
+
+    const play = (el: Element | null, shown: boolean, dir: 1 | -1) => {
+      if (!el) return
+      running.get(el)?.stop()
+      running.set(
+        el,
+        animate(
+          el,
+          {
+            opacity: shown ? 1 : 0,
+            transform: shown ? 'translateY(0px)' : `translateY(${dir * 22}px)`,
+            filter: shown ? 'blur(0px)' : 'blur(5px)',
+          },
+          { duration: shown ? 0.5 : 0.36, ease },
+        ),
+      )
+    }
+
+    // Outgoing glyph lifts away while the incoming one settles up into place.
     const fadeLetter = (index: number, showSolid: boolean) => {
-      const solid = solidRefs.current[index]
-      const morph = morphRefs.current[index]
-      if (solid) {
-        gsap.to(solid, {
-          opacity: showSolid ? 1 : 0,
-          duration: 0.32,
-          ease: 'power2.out',
-          overwrite: true,
-        })
-      }
-      if (morph) {
-        gsap.to(morph, {
-          opacity: showSolid ? 0 : 1,
-          duration: 0.32,
-          ease: 'power2.out',
-          overwrite: true,
-        })
-      }
+      play(solidRefs.current[index], showSolid, -1)
+      play(morphRefs.current[index], !showSolid, 1)
+    }
+
+    const stopAll = () => {
+      running.forEach((a) => a.stop())
+      running.clear()
     }
 
     const setActive = (next: number | null) => {
@@ -138,8 +148,7 @@ export function Wordmark() {
         window.clearTimeout(start)
         window.removeEventListener(HERO_CYCLE_EVENT, onCycle)
         setActive(null)
-        gsap.killTweensOf(solidRefs.current)
-        gsap.killTweensOf(morphRefs.current)
+        stopAll()
         document.documentElement.classList.remove('is-wordmark-hover')
       }
     }
@@ -173,8 +182,7 @@ export function Wordmark() {
       window.removeEventListener('blur', onLeave)
       document.removeEventListener('pointerleave', onLeave)
       setActive(null)
-      gsap.killTweensOf(solidRefs.current)
-      gsap.killTweensOf(morphRefs.current)
+      stopAll()
       document.documentElement.classList.remove('is-wordmark-hover')
     }
   }, [])
@@ -199,13 +207,16 @@ export function Wordmark() {
               <g
                 key={`solid-${letter.char}-${i}`}
                 className="wordmark__solid wordmark__letter"
-                ref={(el) => {
-                  solidRefs.current[i] = el
-                }}
                 transform={`translate(${letter.x} 0)`}
-                style={{ opacity: 1 }}
               >
-                {renderPaths(letter.solid)}
+                <g
+                  className="wordmark__glyph"
+                  ref={(el) => {
+                    solidRefs.current[i] = el
+                  }}
+                >
+                  {renderPaths(letter.solid)}
+                </g>
               </g>
             ))}
           </g>
@@ -218,11 +229,11 @@ export function Wordmark() {
                 style={{ pointerEvents: 'none' }}
               >
                 <g
-                  className="wordmark__morph"
+                  className="wordmark__morph wordmark__glyph"
                   ref={(el) => {
                     morphRefs.current[i] = el
                   }}
-                  style={{ opacity: 0 }}
+                  style={{ opacity: 0, transform: 'translateY(22px)', filter: 'blur(5px)' }}
                 >
                   {renderPaths(letter.hover)}
                 </g>

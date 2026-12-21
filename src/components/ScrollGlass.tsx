@@ -1,30 +1,55 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { animate, motionValue } from 'motion'
+import { onScrollVelocity } from '../lib/smoothScroll'
 
-/** Bottom 17vh glass blur while scrolling; clears when scroll stops. */
+const MAX_BLUR = 12
+const IDLE_MS = 180
+
+/** Bottom 17vh glass blur whose strength follows scroll speed and springs back to clear when scrolling stops. */
 export function ScrollGlass() {
+  const ref = useRef<HTMLDivElement>(null)
+
   useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    const intensity = motionValue(0)
+    let anim: ReturnType<typeof animate> | null = null
     let idleTimer = 0
+    let target = 0
 
-    const stop = () => {
-      document.documentElement.classList.remove('is-scrolling')
+    const unsubscribe = intensity.on('change', (v) => {
+      const blur = (v * MAX_BLUR).toFixed(2)
+      el.style.opacity = v.toFixed(3)
+      el.style.setProperty('backdrop-filter', `blur(${blur}px) saturate(${1 + v * 0.2})`)
+      el.style.setProperty('-webkit-backdrop-filter', `blur(${blur}px) saturate(${1 + v * 0.2})`)
+      document.documentElement.classList.toggle('is-scrolling', v > 0.02)
+    })
+
+    const goTo = (next: number, settle: boolean) => {
+      if (Math.abs(next - target) < 0.04 && anim) return
+      target = next
+      anim?.stop()
+      anim = settle
+        ? animate(intensity, next, { duration: 0.6, ease: [0.22, 1, 0.36, 1] })
+        : animate(intensity, next, { type: 'spring', stiffness: 170, damping: 26, mass: 0.6 })
     }
 
-    const onScroll = () => {
-      document.documentElement.classList.add('is-scrolling')
+    const stopVelocity = onScrollVelocity((velocity) => {
+      const speed = Math.min(Math.abs(velocity) / 28, 1)
+      goTo(0.45 + speed * 0.55, false)
       window.clearTimeout(idleTimer)
-      idleTimer = window.setTimeout(stop, 160)
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    document.addEventListener('scroll', onScroll, { passive: true, capture: true })
+      idleTimer = window.setTimeout(() => goTo(0, true), IDLE_MS)
+    })
 
     return () => {
       window.clearTimeout(idleTimer)
-      window.removeEventListener('scroll', onScroll)
-      document.removeEventListener('scroll', onScroll, true)
+      stopVelocity()
+      unsubscribe()
+      anim?.stop()
       document.documentElement.classList.remove('is-scrolling')
     }
   }, [])
 
-  return <div className="scroll-glass" aria-hidden />
+  return <div className="scroll-glass" ref={ref} aria-hidden />
 }

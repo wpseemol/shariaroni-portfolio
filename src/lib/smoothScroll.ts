@@ -6,6 +6,24 @@ gsap.registerPlugin(ScrollTrigger)
 
 let lenis: Lenis | null = null
 const scrollLocks = new Set<string>()
+const velocityListeners = new Set<(velocity: number) => void>()
+
+/** Subscribes to per-frame scroll velocity (px/frame); falls back to native scroll deltas. */
+export function onScrollVelocity(callback: (velocity: number) => void) {
+  velocityListeners.add(callback)
+  let lastY = window.scrollY
+  const onNative = () => {
+    if (lenis) return
+    const y = window.scrollY
+    callback(y - lastY)
+    lastY = y
+  }
+  window.addEventListener('scroll', onNative, { passive: true })
+  return () => {
+    velocityListeners.delete(callback)
+    window.removeEventListener('scroll', onNative)
+  }
+}
 
 const easeInOutExpo = (t: number) =>
   t === 0 ? 0 : t === 1 ? 1 : t < 0.5 ? 2 ** (20 * t - 10) / 2 : (2 - 2 ** (-20 * t + 10)) / 2
@@ -73,6 +91,7 @@ export function initSmoothScroll() {
   instance.on('scroll', () => {
     ScrollTrigger.update()
     dispatchHoverOnScroll()
+    velocityListeners.forEach((listener) => listener(instance.velocity))
   })
 
   const tick = (time: number) => {
