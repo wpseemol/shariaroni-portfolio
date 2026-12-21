@@ -2264,6 +2264,151 @@ html.is-wordmark-hover * {
     color: #797979;
 }
 
+/* Brands I've worked with */
+.brands {
+    --brands-cols: 5;
+    --brands-col: 21.09vw;
+    position: relative;
+    overflow: clip;
+    padding: clamp(24px, 2.75vw, 52px) 32px clamp(48px, 6.8vw, 130px);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+}
+
+.brands__title {
+    margin: 0;
+    overflow: hidden;
+    font-size: clamp(18px, 1.3vw, 26px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.brands__title > span {
+    display: inline-block;
+    will-change: transform;
+}
+
+.brands__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--brands-cols), var(--brands-col));
+    row-gap: clamp(16px, 1.95vw, 38px);
+    width: calc(var(--brands-col) * var(--brands-cols));
+    margin: clamp(14px, 1.9vw, 36px) 0 0 calc(50vw - 32px - var(--brands-col) * var(--brands-cols) / 2);
+    padding: 0;
+    list-style: none;
+}
+
+.brands__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(14px, 2.6vw, 50px);
+    min-width: 0;
+}
+
+.brands__item::before {
+    content: "";
+    display: none;
+    position: absolute;
+    top: 0;
+    bottom: clamp(8px, 0.9vw, 18px);
+    left: 0;
+    width: 1px;
+    background: repeating-linear-gradient(180deg, #a9a9a5 0 3px, transparent 3px 6px);
+    transform-origin: center top;
+    transform: scaleY(var(--line, 1));
+    pointer-events: none;
+}
+
+.brands__item:not(:nth-child(5n + 1))::before {
+    display: block;
+}
+
+.brands__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 10.55vw;
+    height: 9.8vw;
+    will-change: transform;
+}
+
+.brands__logo img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brands__name {
+    margin: 0;
+    font-size: clamp(12px, 0.86vw, 17px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+.brands__item:hover .brands__logo img {
+    transform: translateY(-4px) scale(1.05);
+}
+
+.brands__item:hover .brands__name {
+    color: var(--accent);
+}
+
+@media (max-width: 1100px) {
+    .brands {
+        --brands-cols: 3;
+        --brands-col: calc((100vw - 64px) / 3);
+    }
+
+    .brands__grid {
+        margin-left: 0;
+    }
+
+    .brands__item.brands__item::before {
+        display: none;
+    }
+
+    .brands__item.brands__item:not(:nth-child(3n + 1))::before {
+        display: block;
+    }
+
+    .brands__logo {
+        width: 18vw;
+        height: 17vw;
+    }
+}
+
+@media (max-width: 720px) {
+    .brands {
+        --brands-cols: 2;
+        --brands-col: calc((100vw - 40px) / 2);
+        padding-inline: 20px;
+    }
+
+    .brands__item.brands__item:not(:nth-child(3n + 1))::before {
+        display: none;
+    }
+
+    .brands__item.brands__item:nth-child(2n)::before {
+        display: block;
+    }
+
+    .brands__logo {
+        width: 30vw;
+        height: 28vw;
+    }
+}
+
 @media (max-width: 1100px) {
     .work {
         grid-template-columns: 1fr;
