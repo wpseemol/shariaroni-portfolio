@@ -2280,7 +2280,7 @@ html.is-wordmark-hover * {
     position: absolute;
     top: 1.66vw;
     right: 1.66vw;
-    width: 7.4vw;
+    width: 7.7vw;
     height: auto;
     pointer-events: none;
     user-select: none;
@@ -2294,11 +2294,11 @@ html.is-wordmark-hover * {
 
 .showcase__title {
     position: absolute;
-    top: 0.35vw;
+    top: 0.05vw;
     left: 0;
     margin: 0;
     overflow: hidden;
-    font-size: 4.4vw;
+    font-size: 4.1vw;
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.04em;
@@ -2370,7 +2370,7 @@ html.is-wordmark-hover * {
 
 .showcase__item {
     height: var(--sc-row);
-    font-size: 5.5vw;
+    font-size: 6vw;
     font-weight: 700;
     line-height: var(--sc-row);
     letter-spacing: -0.045em;
@@ -2413,9 +2413,9 @@ html.is-wordmark-hover * {
     margin: 0;
     display: flex;
     flex-direction: column;
-    font-size: 4.9vw;
+    font-size: 5.05vw;
     font-weight: 700;
-    line-height: 0.95;
+    line-height: 0.87;
     letter-spacing: -0.045em;
     color: #e8e8e3;
 }
@@ -2423,7 +2423,7 @@ html.is-wordmark-hover * {
 .showcase__how-line {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.06em;
+    padding-bottom: 0.03em;
 }
 
 .showcase__how-line > span {
@@ -2437,10 +2437,10 @@ html.is-wordmark-hover * {
 
 .showcase__intro {
     margin: 0;
-    max-width: 24vw;
-    font-size: 1.55vw;
+    max-width: 22vw;
+    font-size: 1.7vw;
     font-weight: 500;
-    line-height: 1.12;
+    line-height: 1.04;
     letter-spacing: -0.03em;
     color: #797979;
 }
@@ -2480,7 +2480,7 @@ html.is-wordmark-hover * {
 
 .showcase__step-num {
     margin-top: 0.45vw;
-    font-size: 3vw;
+    font-size: 3.3vw;
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.03em;
@@ -2496,18 +2496,18 @@ html.is-wordmark-hover * {
 
 .showcase__step-title {
     margin: 1.46vw 0 0;
-    font-size: 1.5vw;
+    font-size: 1.65vw;
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 1.1;
     letter-spacing: -0.03em;
     color: #e8e8e3;
 }
 
 .showcase__step-body {
     margin: 0.7vw 0 0;
-    font-size: 1.17vw;
+    font-size: 1.22vw;
     font-weight: 500;
-    line-height: 1.17;
+    line-height: 1.13;
     letter-spacing: -0.02em;
     color: #797979;
 }
