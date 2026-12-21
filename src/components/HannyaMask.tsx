@@ -136,9 +136,8 @@ export function HannyaMask() {
     scene.add(pivot)
 
     const syncSize = () => {
-      const rect = container.getBoundingClientRect()
-      const w = Math.max(1, Math.round(rect.width))
-      const h = Math.max(1, Math.round(rect.height))
+      const w = Math.max(1, Math.round(container.clientWidth || container.getBoundingClientRect().width))
+      const h = Math.max(1, Math.round(container.clientHeight || container.getBoundingClientRect().height))
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
       renderer.setSize(w, h, false)
       camera.aspect = w / h
