@@ -37,3 +37,4 @@ public/**/*.bmp
 public/**/*.avif
 public/models/*.glb
 public/models/*.gltf
+.vercel
