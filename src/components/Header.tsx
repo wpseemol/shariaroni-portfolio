@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { site } from '../data/site'
+import { RollText } from './RollText'
 
 function LangIcon() {
   return (
@@ -177,10 +178,14 @@ export function Header() {
             <button type="button" className="icon-btn" aria-label="Turn sound on">
               <SoundOffIcon />
             </button>
-            <a className="contact-btn" href={site.contactHref}>
-              <span className="contact-btn__label">{site.contactLabel}</span>
+            <a className="contact-btn roll-host" href={site.contactHref}>
+              <span className="contact-btn__label">
+                <RollText>{site.contactLabel}</RollText>
+              </span>
               <span className="contact-btn__icon">
-                <ArrowUpRightIcon />
+                <RollText>
+                  <ArrowUpRightIcon />
+                </RollText>
               </span>
             </a>
           </div>

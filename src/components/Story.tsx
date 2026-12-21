@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { story } from '../data/story'
 import { site } from '../data/site'
+import { RollText } from './RollText'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -47,12 +48,14 @@ export function Story() {
     const teapot = root.querySelector<HTMLElement>('.story__teapot')
     const copy = root.querySelector<HTMLElement>('.story__copy')
     const shade = root.querySelector<HTMLElement>('.story__shade')
+    const title = root.querySelector<HTMLElement>('.story__title')
+    const [leftPart, rightPart] = Array.from(root.querySelectorAll<HTMLElement>('.story__part'))
     const frames = Array.from(root.querySelectorAll<HTMLElement>('.story__frame'))
     const letters = Array.from(root.querySelectorAll<HTMLElement>('.story__char')).map((el) => ({
       el,
       d: Number(el.dataset.d) / maxDistance,
     }))
-    if (!media || !gap || !teapot || !copy || !shade) return
+    if (!media || !gap || !teapot || !copy || !shade || !title || !leftPart || !rightPart) return
 
     let currentFrame = -1
 
@@ -61,6 +64,10 @@ export function Story() {
       media.style.width = `${lerp(IMG_W[0], IMG_W[1], grow)}vw`
       media.style.height = `${lerp(IMG_H[0], IMG_H[1], grow)}vw`
       gap.style.width = `${lerp(GAP[0], GAP[1], grow)}vw`
+
+      // Keep the gap (where letters emerge) on the image centre, easing to a centred headline as it closes.
+      const shift = ((rightPart.offsetWidth - leftPart.offsetWidth) / 2) * (1 - grow)
+      title.style.transform = `translate(${shift.toFixed(2)}px, -50%)`
 
       const frame = Math.min(frames.length - 1, Math.floor(seg(p, 0, 0.88) * frames.length))
       if (frame !== currentFrame) {
@@ -176,10 +183,14 @@ export function Story() {
 
       <div className="story__copy">
         <p className="story__body">{story.body}</p>
-        <a className="story__btn" href={site.contactHref}>
-          <span className="story__btn-label">{story.cta}</span>
+        <a className="story__btn roll-host" href={site.contactHref}>
+          <span className="story__btn-label">
+            <RollText>{story.cta}</RollText>
+          </span>
           <span className="story__btn-icon">
-            <ArrowUpRightIcon />
+            <RollText>
+              <ArrowUpRightIcon />
+            </RollText>
           </span>
         </a>
       </div>

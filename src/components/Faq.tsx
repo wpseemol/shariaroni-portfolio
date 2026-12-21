@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { faq } from '../data/faq'
 import { site } from '../data/site'
+import { RollText } from './RollText'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -152,10 +153,14 @@ export function Faq() {
               <span key={line}>{line}</span>
             ))}
           </p>
-          <a className="faq__btn" href={site.contactHref}>
-            <span className="faq__btn-label">{faq.cta.label}</span>
+          <a className="faq__btn roll-host" href={site.contactHref}>
+            <span className="faq__btn-label">
+              <RollText>{faq.cta.label}</RollText>
+            </span>
             <span className="faq__btn-icon">
-              <ArrowUpRightIcon />
+              <RollText>
+                <ArrowUpRightIcon />
+              </RollText>
             </span>
           </a>
         </div>

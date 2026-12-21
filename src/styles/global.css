@@ -2726,13 +2726,9 @@ html.is-wordmark-hover * {
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.faq__btn-icon svg {
+.faq__btn-icon .roll {
     width: 70%;
     height: 70%;
-}
-
-.faq__btn:hover .faq__btn-icon {
-    transform: rotate(45deg);
 }
 
 .faq__list {
@@ -3136,13 +3132,9 @@ html.is-wordmark-hover * {
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.story__btn-icon svg {
+.story__btn-icon .roll {
     width: 70%;
     height: 70%;
-}
-
-.story__btn:hover .story__btn-icon {
-    transform: rotate(45deg);
 }
 
 @media (max-width: 720px) {
@@ -3350,5 +3342,57 @@ html.is-wordmark-hover * {
 
     .work__copy-bottom {
         display: none;
+    }
+}
+
+/* Button label/icon roll: current copy exits upward, next copy rises from below */
+.roll {
+    display: inline-grid;
+    overflow: hidden;
+    vertical-align: top;
+}
+
+.roll__item {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+    will-change: transform;
+}
+
+.roll__item svg {
+    width: 100%;
+    height: 100%;
+}
+
+.roll__item--next {
+    transform: translateY(110%);
+}
+
+.roll-host:hover .roll__item,
+.roll-host:focus-visible .roll__item {
+    transform: translateY(-110%);
+}
+
+.roll-host:hover .roll__item--next,
+.roll-host:focus-visible .roll__item--next {
+    transform: translateY(0);
+}
+
+.contact-btn__icon .roll {
+    width: 16px;
+    height: 16px;
+}
+
+.roll-host .contact-btn__icon .roll__item,
+.roll-host .faq__btn-icon .roll__item,
+.roll-host .story__btn-icon .roll__item {
+    transition-delay: 0.04s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .roll__item {
+        transition: none;
     }
 }
